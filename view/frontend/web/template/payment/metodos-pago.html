@@ -1,0 +1,1007 @@
+<div class="payment-method" data-bind="css: {'_active': (getCode() == isChecked())}">
+    <div class="row col-lg-12 col-md-12 col-sm-12 col-12 payment-method-content">
+        <!-- ko foreach: getRegion('messages') -->
+        <!-- ko template: getTemplate() --><!-- /ko -->
+        <!--/ko-->
+        <div class="payment-method-billing-address">
+            <!-- ko foreach: $parent.getRegion(getBillingAddressFormName()) -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+        <div data-bind="if: agreementsCheckout" id="agreementsCheckout" style="display: block;" class="checkout-agreements-block">
+            <!-- ko foreach: $parent.getRegion('before-place-order') -->
+                <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+            <!-- <h4 class="mb-3 display-td">Seleccione su forma de pago</h4> -->
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="margin-top:15px;">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-12" data-bind="if:p2p_pay_validation">
+                    <!-- <div class="col-lg-12 col-md-12 col-sm-12 col-12"> -->
+                        <h4 class="mb-3">Pagos realizados</h4>
+                        <div class="table-responsive-vertical shadow-z-1 " style="width:100%;margin-top:15px;">
+                            <table id="table-inicio" class="table table-mc-light-blue" style="background:white;border-radius:5px;">
+                                <thead>
+                                    <tr>
+                                        <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;">FECHA</th>
+                                        <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;text-align:center;">REFERENCIA</th>
+                                        <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;">MONEDA</th>
+                                        <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;">MONTO</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reciboPartial">                                    
+                                </tbody>
+                            </table>	
+                        </div>
+                    </div>
+                    <div class="accordion" id="metodosDePago">
+                        <div class="accordion-item" data-bind="if: listTDDCredicard">
+                            <h2 class="accordion-header" id="headingTDC">
+                                <button class="accordion-button collapsed" data-bind="click:function() { collapseAccordion('tdcButton')}"  style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
+                                    Credicard Pagos Crédito
+                                </button>
+                            </h2>
+                            <div id="tdcButton" class="accordion-collapse collapse" aria-labelledby="headingTDC" data-bs-parent="#metodosDePago">
+                                <div class="accordion-body" style="border:none;">
+                                    <form role="form">
+                                        <h2 class="font-bold" style="text-align:left;margin-top:0px;">Tarjeta de Credito</h2>
+                                        <div class="row">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <div class="mini-size-img" style="display: inline-grid;" id="credit_bank"></div>
+                                                <div id="credit_bank_name"></div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="50" class="form-control" id="credit_card_holder" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="credit_card_holder" style="text-transform:uppercase; padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'credit_card_holder">Nombres y apellidos</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:40%;">
+                                                        <select class="form-select" id="credit_type_document" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                            <option style="font-size: 14px;" value="V">V</option>
+                                                            <option style="font-size: 14px;" value="E">E</option>
+                                                            <option style="font-size: 14px;" value="J">J</option>
+                                                            <option style="font-size: 14px;" value="G">G</option>
+                                                        </select>
+                                                        <label  [attr.for]="'credit_type_document" class="d-none d-sm-inline-block">Tipo</label>
+                                                        <label  [attr.for]="'credit_type_document" class="d-sm-none">Tipo</label>
+                                                    </div>
+                                                    <div class="form-floating" style="width:60%;">
+                                                        <input type="text" maxlength="9" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" class="form-control" id="credit_id_doc" name="credit_id_doc" data-bind="event: { keypress: keypressNumbersInteger }" style="border-top-left-radius:0px;border-bottom-left-radius:0px; padding-top: 30px; padding-bottom: 15px">
+                                                        <label [attr.for]="'credit_id_doc">Nro.documento</label>
+                                                    </div>	
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:calc(100% - 50px);">
+                                                        <input type="password" maxlength="19" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" class="form-control" id="credit_nro_tarjeta" name="credit_nro_tarjeta" data-bind="event: { blur: function() { getCardInfo('credit_nro_tarjeta','TDC_API','CREDICARD_PAGOS_TDC')}, keypress: keypressNumbersInteger }" style="padding-top: 30px; padding-bottom: 15px">
+                                                        <label [attr.for]="'credit_nro_tarjeta">Nro.Tarjeta</label>
+                                                    </div>
+                                                    <button type="button" class="btn btn-outline-primary"  style="width:50px; height: 3.6rem;" data-bind="click:function() { cambiarTipo('credit_nro_tarjeta')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:40%;">
+                                                        <input type="text" maxlength="5" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" class="form-control" id="credit_expiracion" name="credit_expiracion" style="border-top-right-radius:0px;border-bottom-right-radius:0px; padding-top: 30px; padding-bottom: 15px" data-bind="event: { keypress: keypressNumbersInteger }" onkeyup="var v = this.value;if (v.match(/^\d{2}$/) !== null) {this.value = v + '/';}">
+                                                        <label [attr.for]="'credit_expiracion">Expiración</label>
+                                                    </div>
+                                                    <div class="input-group" style="width:60%;">
+                                                        <div class="form-floating"  style="width:calc(100% - 50px);">
+                                                            <input type="password" class="form-control" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" id="credit_ccv" name="credit_ccv" maxlength="4" onpaste="return false;" style="border-radius:0px; padding-top: 30px; padding-bottom: 15px" autocomplete="false" data-bind="event: { keypress: keypressNumbersInteger }">
+                                                            <label [attr.for]="'credit_ccv">CCV</label>
+                                                        </div>
+                                                        <button type="button" class="btn btn-outline-primary"  style="width:50px; height: 3.6rem;" data-bind="click:function() { cambiarTipo('credit_ccv')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div style="display: none;" id="credit_otp_bank" class="col-lg-6 col-md-6 col-sm-6 col-xl-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="10" class="form-control" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" id="credit_token" name="credit_token" style="text-transform:uppercase;padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="credit_token">Token</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div style="display: none;" id="credit_token_bank" class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:left;display:flex;">
+                                                <button type="button" class="btn btn-danger btn-lg d-none d-sm-inline-block" data-bind="click:function() { sendBankToken('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}">Solicitar token</button>
+                                                <button type="button" class="btn btn-danger btn-lg d-sm-none" data-bind="click:function() { sendBankToken('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}" style="width:100%;margin-bottom:10px;">Solicitar token</button>
+                                            </div>
+                                            <div style="display: none;" id="credit_token_ccr" class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:left;display:flex;">
+                                                <button type="button" class="btn btn-danger btn-lg d-none d-sm-inline-block" data-bind="click:function() { sendTokenWithCard('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}">Solicitar token</button>
+                                                <button type="button" class="btn btn-danger btn-lg d-sm-none"  data-bind="click:function() { sendTokenWithCard('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}" style="width:100%;margin-bottom:10px;">Solicitar token</button>
+                                            </div>
+                                            <div id="credit_done_button" class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:right;">
+                                                <button type="button" class="btn btn-light btn-lg d-none d-sm-inline-block" style="border:1px solid #e0e0e0;" data-bind="click:cleanCredit">Limpiar</button>
+                                                <button type="button" class="btn btn-primary btn-lg d-none d-sm-inline-block" data-bind="click:function() { calculateCommission('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}">Procesar</button>
+                                                <div class="d-grid gap-2 d-sm-none">
+                                                    <button type="button" class="btn btn-light btn-lg" style="border:1px solid #e0e0e0;"  data-bind="click:cleanCredit">Limpiar</button>
+                                                    <button type="button" class="btn btn-primary btn-lg" data-bind="click:function() { calculateCommission('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}">Procesar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <label class="font-bold">Procesado por:&nbsp;</label>
+                                                <img class="mini-size-img" data-bind="attr: { src: credicard_img }"/>
+                                            </div>
+                                            <div class="col-xs-12 col-md-12 col-lg-12 col-xl-12 col-12">
+                                                <label class="font-bold">Marcas aliados: </label>
+                                                <img class="mini-size-img" data-bind="attr: { src: visa_img }" alt="visa"/>
+                                                <img class="mini-size-img" data-bind="attr: { src: master_img }" alt="master_card"/>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" data-bind="if: listTDCCredicard">
+                            <h2 class="accordion-header" id="headingTDD">
+                                <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('tddButton')}"  style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
+                                    Credicard Pagos Débito
+                                </button>
+                            </h2>
+                            <div id="tddButton" class="accordion-collapse collapse" aria-labelledby="headingTDD" data-bs-parent="#metodosDePago">
+                                <div class="accordion-body" style="border:none;">
+                                    <h2 class="font-bold" style="text-align:left;margin-top:0px;">Tarjeta de Débito</h2>
+                                    <form role="form">
+                                        <div class="row">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <div id="debit_bank" style="display: inline-grid;" class="mini-size-img"></div>
+                                                <div id="debit_bank_name"></div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="50" class="form-control" id="debit_card_holder" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="debit_card_holder" style="text-transform:uppercase; padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'debit_card_holder">Nombres y apellidos</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:40%;">
+                                                        <select class="form-select" id="debit_type_document" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                            <option style="font-size: 14px;" value="V">V</option>
+                                                            <option style="font-size: 14px;" value="E">E</option>
+                                                            <option style="font-size: 14px;" value="J">J</option>
+                                                            <option style="font-size: 14px;" value="G">G</option>
+                                                        </select>
+                                                        <label  [attr.for]="'debit_type_document" class="d-none d-sm-inline-block">Tipo</label>
+                                                        <label  [attr.for]="'debit_type_document" class="d-sm-none">Tipo</label>
+                                                    </div>
+                                                    <div class="form-floating" style="width:60%;">
+                                                        <input type="text" maxlength="9" class="form-control" id="debit_id_doc" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="debit_id_doc" data-bind="event: { keypress: keypressNumbersInteger }" style="border-top-left-radius:0px;border-bottom-left-radius:0px; padding-top: 30px; padding-bottom: 15px">
+                                                        <label [attr.for]="'debit_id_doc">Nro.documento</label>
+                                                    </div>	
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:calc(100% - 50px);">
+                                                        <input type="password" maxlength="19" class="form-control" id="debit_nro_tarjeta" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="debit_nro_tarjeta" data-bind="event: { blur: function() { getCardInfo('debit_nro_tarjeta','TDD_API','CREDICARD_PAGOS_TDD')}, keypress: keypressNumbersInteger }" style="padding-top: 30px; padding-bottom: 15px">
+                                                        <label [attr.for]="'debit_nro_tarjeta">Nro.Tarjeta</label>
+                                                    </div>
+                                                    <button type="button" class="btn btn-outline-primary"  style="width:50px; height: 3.6rem;" data-bind="click:function() { cambiarTipo('debit_nro_tarjeta')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:40%;">
+                                                        <input type="text" maxlength="5" class="form-control" id="debit_expiracion" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="debit_expiracion" style="border-top-right-radius:0px;border-bottom-right-radius:0px; padding-top: 30px; padding-bottom: 15px" data-bind="event: { keypress: keypressNumbersInteger }" onkeyup="var v = this.value;if (v.match(/^\d{2}$/) !== null) {this.value = v + '/';}">
+                                                        <label [attr.for]="'debit_expiracion">Expiración</label>
+                                                    </div>
+                                                    <div class="input-group" style="width:60%;">
+                                                        <div class="form-floating"  style="width:calc(100% - 50px);">
+                                                            <input type="password" class="form-control" id="debit_ccv" name="debit_ccv" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" maxlength="4" onpaste="return false;" style="border-radius:0px; padding-top: 30px; padding-bottom: 15px" autocomplete="false" data-bind="event: { keypress: keypressNumbersInteger }">
+                                                            <label [attr.for]="'debit_ccv">CCV</label>
+                                                        </div>
+                                                        <button type="button" class="btn btn-outline-primary"  style="width:50px; height: 3.6rem;" data-bind="click:function() { cambiarTipo('debit_ccv')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xl-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="debit_tipo_cuenta" name="debit_tipo_cuenta" style="padding-top: 23px; font-size: 14px; height: 100%;" >
+                                                        <option style="font-size: 14px;" value="PRINCIPAL">PRINCIPAL</option> 
+                                                        <option style="font-size: 14px;" value="CORRIENTE">CORRIENTE</option> 
+                                                        <option style="font-size: 14px;" value="AHORRO">AHORRO</option> 
+                                                    </select>
+                                                    <label [attr.for]="'debit_tipo_cuenta">Tipo cuenta</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xl-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:calc(100% - 50px);">
+                                                        <input type="password" class="form-control" id="pin" name="pin" maxlength="6" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" style="border-top-right-radius:0px;border-bottom-right-radius:0px; padding-top: 30px; padding-bottom: 15px" autocomplete="false" data-bind="event: { keypress: keypressNumbersInteger }"autocomplete="off">
+                                                        <label [attr.for]="'pin">PIN</label>
+                                                    </div>
+                                                    <button type="button" class="btn btn-outline-primary"  style="width:50px;height: 3.6rem;" data-bind="click:function() { cambiarTipo('pin')}"><img  data-bind="attr: { src: ojito_pin }" height="18px" width="18px"/></button>
+                                                </div>
+                                            </div>
+                                            <div style="display: none;" id="debit_otp_bank" class="col-lg-6 col-md-6 col-sm-6 col-xl-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="10" class="form-control" id="debit_token" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="debit_token" style="text-transform:uppercase;padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="debit_token">Token</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div style="display: none;" id="debit_token_bank" class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:left;display:flex;">
+                                                <button type="button" class="btn btn-danger btn-lg d-none d-sm-inline-block" data-bind="click:function() { sendBankToken('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}">Solicitar token</button>
+                                                <button type="button" class="btn btn-danger btn-lg d-sm-none" data-bind="click:function() { sendBankToken('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}" style="width:100%;margin-bottom:10px;">Solicitar token</button>
+                                            </div>
+                                            <div style="display: none;" id="debit_token_ccr" class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:left;display:flex;">
+                                                <button type="button" class="btn btn-danger btn-lg d-none d-sm-inline-block" data-bind="click:function() { sendTokenWithCard('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}">Solicitar token</button>
+                                                <button type="button" class="btn btn-danger btn-lg d-sm-none"  data-bind="click:function() { sendTokenWithCard('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}" style="width:100%;margin-bottom:10px;">Solicitar token</button>
+                                            </div>
+                                            <div id="debit_done_button" class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:right;">
+                                                <button type="button" class="btn btn-light btn-lg d-none d-sm-inline-block" style="border:1px solid #e0e0e0;" data-bind="click:cleanDebit">Limpiar</button>
+                                                <button type="submit" class="btn btn-primary btn-lg d-none d-sm-inline-block" data-bind="click:function() { calculateCommission('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}">Procesar</button>
+                                                <div class="d-grid gap-2 d-sm-none">
+                                                    <button type="button" class="btn btn-light btn-lg" style="border:1px solid #e0e0e0;"  data-bind="click:cleanDebit">Limpiar</button>
+                                                    <button type="submit" class="btn btn-primary btn-lg" data-bind="click:function() { calculateCommission('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}">Procesar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <label class="font-bold">Procesado por:&nbsp;</label>
+                                                <img class="mini-size-img" data-bind="attr: { src: credicard_img }"/>
+                                            </div>
+                                            <div class="col-xs-12 col-md-12 col-lg-12 col-xl-12 col-12">
+                                                <label class="font-bold">Marcas aliados: </label>
+                                                <img class="mini-size-img" data-bind="attr: { src: visa_img }" alt="visa"/>
+                                                <img class="mini-size-img" data-bind="attr: { src: master_img }" alt="master_card"/>
+                                            </div>
+                                            <div class="col-xs-12 col-md-12 col-lg-12 col-xl-12 col-12">
+                                                <label class="font-bold">Bancos aliados: </label>
+                                                <img class="mini-size-img" data-bind="attr: { src: maestro_img }" alt="maestro">
+                                                <img class="mini-size-img" data-bind="attr: { src: bdv_img }" alt="bdv">
+                                                <img class="mini-size-img" data-bind="attr: { src: bancaribe_img }" alt="bancaribe">
+                                                <img class="mini-size-img" data-bind="attr: { src: mi_banco_img }" alt="mibanco">
+                                                <img class="mini-size-img" data-bind="attr: { src: bancrecer_img }" alt="bancrecer">
+                                                <img class="mini-size-img" data-bind="attr: { src: bancamiga_img }" alt="bancamiga">
+                                                <img class="mini-size-img" data-bind="attr: { src: banfanb_img }" alt="banfanb">
+                                                <img class="mini-size-img" data-bind="attr: { src: tesoro_img }" alt="tesoro">
+                                                <img class="mini-size-img" style="max-width: 9.5rem !important;" data-bind="attr: { src: bicentenario_img }" alt="bicentenario">
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" data-bind="if: listTDDMercantil">
+                            <h2 class="accordion-header" id="headingTDDMercantil">
+                                <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('tddButtonMercantil')}"  style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
+                                    Mercantil
+                                </button>
+                            </h2>
+                            <div id="tddButtonMercantil" class="accordion-collapse collapse" aria-labelledby="headingTDDMercantil" data-bs-parent="#metodosDePago">
+                                <div class="accordion-body" style="border:none;">
+                                    <h2 class="font-bold" style="text-align:left;margin-top:0px;">Tarjeta de Débito</h2>
+                                    <form role="form">
+                                        <div class="row">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <img data-bind="attr: { src: mercantil_img }" style="height:40px" style="object-fit:contain;"/>
+                                                <h5 class="font-bold" >MERCANTIL</h5>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="50" class="form-control" id="mercantil_card_holder" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="mercantil_card_holder" style="text-transform:uppercase; padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'mercantil_card_holder">Nombres y apellidos</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:40%;">
+                                                        <select class="form-select" id="mercantil_type_document" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                            <option style="font-size: 14px;" value="V">V</option>
+                                                            <option style="font-size: 14px;" value="E">E</option>
+                                                            <option style="font-size: 14px;" value="J">J</option>
+                                                            <option style="font-size: 14px;" value="G">G</option>
+                                                        </select>
+                                                        <label  [attr.for]="'mercantil_type_document" class="d-none d-sm-inline-block">Tipo</label>
+                                                        <label  [attr.for]="'mercantil_type_document" class="d-sm-none">Tipo</label>
+                                                    </div>
+                                                    <div class="form-floating" style="width:60%;">
+                                                        <input type="text" maxlength="9" class="form-control" id="mercantil_id_doc" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="mercantil_id_doc" data-bind="event: { keypress: keypressNumbersInteger }" style="border-top-left-radius:0px;border-bottom-left-radius:0px; padding-top: 30px; padding-bottom: 15px">
+                                                        <label [attr.for]="'mercantil_id_doc">Nro.documento</label>
+                                                    </div>	
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:calc(100% - 50px);">
+                                                        <input type="password" maxlength="19" class="form-control" id="mercantil_nro_tarjeta" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" data-bind="event: { keypress: keypressNumbersInteger }" name="mercantil_nro_tarjeta" style="padding-top: 30px; padding-bottom: 15px">
+                                                        <label [attr.for]="'mercantil_nro_tarjeta">Nro.Tarjeta</label>
+                                                    </div>
+                                                    <button type="button" class="btn btn-outline-primary"  style="width:50px; height: 3.6rem;" data-bind="click:function() { cambiarTipo('mercantil_nro_tarjeta')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating" style="width:40%;">
+                                                        <input type="text" maxlength="5" class="form-control" id="mercantil_expiracion" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="mercantil_expiracion" style="border-top-right-radius:0px;border-bottom-right-radius:0px; padding-top: 30px; padding-bottom: 15px" data-bind="event: { keypress: keypressNumbersInteger }" onkeyup="var v = this.value;if (v.match(/^\d{2}$/) !== null) {this.value = v + '/';}">
+                                                        <label [attr.for]="'mercantil_expiracion">Expiración</label>
+                                                    </div>
+                                                    <div class="input-group" style="width:60%;">
+                                                        <div class="form-floating"  style="width:calc(100% - 50px);">
+                                                            <input type="password" class="form-control" id="mercantil_ccv" name="mercantil_ccv" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" maxlength="4" onpaste="return false;" style="border-radius:0px; padding-top: 30px; padding-bottom: 15px" autocomplete="false" data-bind="event: { keypress: keypressNumbersInteger }">
+                                                            <label [attr.for]="'mercantil_ccv">CCV</label>
+                                                        </div>
+                                                        <button type="button" class="btn btn-outline-primary"  style="width:50px;height: 3.6rem;" data-bind="click:function() { cambiarTipo('mercantil_ccv')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xl-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="mercantil_tipo_cuenta" name="mercantil_tipo_cuenta" style="padding-top: 25px; font-size: 14px; height: 100%;" >
+                                                        <option style="font-size: 14px;" value="CC">CORRIENTE</option> 
+                                                        <option style="font-size: 14px;" value="CA">AHORRO</option> 
+                                                    </select>
+                                                    <label [attr.for]="'mercantil_tipo_cuenta">Tipo cuenta</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xl-6 col-12" style="margin-bottom:15px;">
+                                            </div>
+                                            <div id="mercantil_otp_bank" class="col-lg-6 col-md-6 col-sm-6 col-xl-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="10" class="form-control" id="mercantil_token" name="mercantil_token" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" style="text-transform:uppercase;padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="mercantil_token">OTP o Clave dinámica</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div id="mercantil_token_bank" class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:left;display:flex;">
+                                                <button type="button" class="btn btn-danger btn-lg d-none d-sm-inline-block" data-bind="click:function() { getMercantilToken('TDD_API','MERCANTIL_TDD')}">Solicitar OTP</button>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:right;">
+                                                <button type="button" class="btn btn-light btn-lg d-none d-sm-inline-block" style="border:1px solid #e0e0e0;" data-bind="click:cleanMercantil">Limpiar</button>
+                                                <button type="button" class="btn btn-primary btn-lg d-none d-sm-inline-block" data-bind="click:function() { payWithoutCommission('mercantil_nro_tarjeta','TDD','TDD_API','MERCANTIL_TDD')}">Pagar</button>
+                                                <div class="d-grid gap-2 d-sm-none">
+                                                    <button type="button" class="btn btn-light btn-lg" style="border:1px solid #e0e0e0;"  data-bind="click:cleanMercantil">Limpiar</button>
+                                                    <button type="button" class="btn btn-primary btn-lg" data-bind="click:function() { payWithoutCommission('mercantil_nro_tarjeta','TDD','TDD_API','MERCANTIL_TDD')}">Pagar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <label class="font-bold">Procesado por:&nbsp;</label>
+                                                <img class="mini-size-img" data-bind="attr: { src: mercantil_img }"/>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" data-bind="if: listC2PBancaribe">
+                            <h2 class="accordion-header" id="headingPagoMovilBancaribe">
+                                <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('pagoMovilBancaribe')}" style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
+                                    Pago C2P Bancaribe
+                                </button>
+                            </h2>
+                            <div id="pagoMovilBancaribe" class="accordion-collapse collapse" aria-labelledby="headingPagoMovilBancaribe" data-bs-parent="#metodosDePago">
+                                <div class="accordion-body" style="border:none;">
+                                    <h2 class="font-bold" style="text-align:left;margin-top:0px;">Pago C2P</h2>
+                                    <form role="form">
+                                        <div class="row">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <img class="mini-size-img" data-bind="attr: { src: bancaribe_img }" height="40px" style="object-fit:contain;"/>
+                                                <h2 class="font-bold">BANCARIBE</h2>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                        <select class="form-select" id="c2p_type_document" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                            <option style="font-size: 14px;" value="V">V</option>
+                                                            <option style="font-size: 14px;" value="E">E</option>
+                                                            <option style="font-size: 14px;" value="J">J</option>
+                                                            <option style="font-size: 14px;" value="G">G</option>
+                                                        </select>
+                                                        <label  [attr.for]="'id_doc_type" class="d-none d-sm-inline-block">Tipo</label>
+                                                        <label  [attr.for]="'id_doc_type" class="d-sm-none">Tipo</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="9" class="form-control" id="c2p_id_doc" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="c2p_id_doc" data-bind="event: { keypress: keypressNumbersInteger }" style="border-top-left-radius:0px;border-bottom-left-radius:0px; padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'c2p_id_doc">Nro.documento</label>
+                                                </div>	
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="c2p_code_phone" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                        <option style="font-size: 14px;" value="414">414</option>
+                                                        <option style="font-size: 14px;" value="424">424</option>
+                                                        <option style="font-size: 14px;" value="412">412</option>
+                                                        <option style="font-size: 14px;" value="416">416</option>
+                                                        <option style="font-size: 14px;" value="426">426</option>
+                                                    </select>
+                                                    <label  [attr.for]="'c2p_code_phone" class="d-none d-sm-inline-block">Cód.Area</label>
+                                                    <label  [attr.for]="'c2p_code_phone" class="d-sm-none">Cód.Area</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="7" class="form-control" id="c2p_phone" name="c2p_phone" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" data-bind="event: { keypress: keypressNumbersInteger }" style="border-top-left-radius:0px;border-bottom-left-radius:0px; padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'c2p_phone">Nro.Teléfono</label>
+                                                </div>	
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                        <select data-bind="options: bancaribe_c2p_bank, value: bancaribe_c2p_bank_value, click:function() { setTooltip('bancaribe_c2p_bank','coletilla_bancaribe')}" class="form-select" id="c2p_bank" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                        </select>
+                                                        <label  [attr.for]="'id_doc_type" class="d-none d-sm-inline-block">Banco Emisor</label>
+                                                        <label  [attr.for]="'id_doc_type" class="d-sm-none">Banco Emisor</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating"  style="width:calc(100% - 50px);">
+                                                        <input type="password" class="form-control" id="c2p_token" name="c2p_token" maxlength="10" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" style="border-radius:0px; padding-top: 30px; padding-bottom: 15px" autocomplete="false" data-bind="event: { keypress: keypressNumbersInteger }">
+                                                        <label [attr.for]="c2p_token" class="d-none d-sm-inline-block">Clave de operaciones especiales</label>
+                                                        <label [attr.for]="c2p_token" class="d-sm-none">Clave</label>
+                                                    </div>
+                                                    <button type="button" class="btn btn-outline-primary"  style="width:50px;height: 3.6rem;" data-bind="click:function() { cambiarTipo('c2p_token')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div id="done_button" class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:right;">
+                                                <button type="button" class="btn btn-light btn-lg d-none d-sm-inline-block" style="border:1px solid #e0e0e0;" data-bind="click:cleanC2PBancaribe">Limpiar</button>
+                                                <button type="button" class="btn btn-primary btn-lg d-none d-sm-inline-block" data-bind="click:function() { payWithoutCommission('','C2P','MOBILE_PAYMENT','BANCARIBE_C2P')}">Procesar</button>
+                                                <div class="d-grid gap-2 d-sm-none">
+                                                    <button type="button" class="btn btn-light btn-lg" style="border:1px solid #e0e0e0;"  data-bind="click:cleanC2PBancaribe">Limpiar</button>
+                                                    <button type="button" class="btn btn-primary btn-lg" data-bind="click:function() { payWithoutCommission('','C2P','MOBILE_PAYMENT','BANCARIBE_C2P')}">Procesar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <label class="font-bold">Procesado por:&nbsp;</label>
+                                                <img class="mini-size-img" data-bind="attr: { src: bancaribe_img }"/>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <div id="coletilla_bancaribe"></div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" data-bind="if: listC2PMercantil">
+                            <h2 class="accordion-header" id="headingPagoMovilMercantil">
+                                <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('pagoMovilMercantil')}" style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
+                                    Pago C2P Mercantil
+                                </button>
+                            </h2>
+                            <div id="pagoMovilMercantil" class="accordion-collapse collapse" aria-labelledby="headingPagoMovilMercantil" data-bs-parent="#metodosDePago">
+                                <div class="accordion-body" style="border:none;">
+                                    <h2 class="font-bold" style="text-align:left;margin-top:0px;">Pago C2P</h2>
+                                    <form role="form">
+                                        <div class="row">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <img class="mini-size-img" data-bind="attr: { src: mercantil_img }" height="40px" style="object-fit:contain;"/>
+                                                <h2 class="font-bold">MERCANTIL</h2>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                        <select class="form-select" id="mercantil_c2p_type_document" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                            <option style="font-size: 14px;" value="V">V</option>
+                                                            <option style="font-size: 14px;" value="E">E</option>
+                                                            <option style="font-size: 14px;" value="J">J</option>
+                                                            <option style="font-size: 14px;" value="G">G</option>
+                                                        </select>
+                                                        <label  [attr.for]="'id_doc_type" class="d-none d-sm-inline-block">Tipo</label>
+                                                        <label  [attr.for]="'id_doc_type" class="d-sm-none">Tipo</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="9" class="form-control" id="mercantil_c2p_id_doc" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="mercantil_c2p_id_doc" data-bind="event: { keypress: keypressNumbersInteger }" style="border-top-left-radius:0px;border-bottom-left-radius:0px; padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'mercantil_c2p_id_doc">Nro.documento</label>
+                                                </div>	
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="mercantil_c2p_code_phone" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                        <option style="font-size: 14px;" value="414">414</option>
+                                                        <option style="font-size: 14px;" value="424">424</option>
+                                                        <option style="font-size: 14px;" value="412">412</option>
+                                                        <option style="font-size: 14px;" value="416">416</option>
+                                                        <option style="font-size: 14px;" value="426">426</option>
+                                                    </select>
+                                                    <label  [attr.for]="'mercantil_c2p_code_phone" class="d-none d-sm-inline-block">Cód.Area</label>
+                                                    <label  [attr.for]="'mercantil_c2p_code_phone" class="d-sm-none">Cód.Area</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="7" class="form-control" id="mercantil_c2p_phone" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="mercantil_c2p_phone" data-bind="event: { keypress: keypressNumbersInteger }" style="border-top-left-radius:0px;border-bottom-left-radius:0px; padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'mercantil_c2p_phone">Nro.Teléfono</label>
+                                                </div>	
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                        <select data-bind="options: mercantil_c2p_bank, value: mercantil_c2p_bank_value,click:function() { setTooltip('mercantil_c2p_bank','coletilla_mercantil')}" class="form-select" id="mercantil_c2p_bank" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                        </select>
+                                                        <label  [attr.for]="'id_doc_type" class="d-none d-sm-inline-block">Banco Emisor</label>
+                                                        <label  [attr.for]="'id_doc_type" class="d-sm-none">Banco Emisor</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="input-group">
+                                                    <div class="form-floating"  style="width:calc(100% - 50px);">
+                                                        <input type="password" class="form-control" id="mercantil_c2p_token" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" name="mercantil_c2p_token" maxlength="10" style="border-radius:0px; padding-top: 30px; padding-bottom: 15px" autocomplete="false" data-bind="event: { keypress: keypressNumbersInteger }">
+                                                        <label [attr.for]="mercantil_c2p_token" class="d-none d-sm-inline-block">Clave de operaciones especiales</label>
+                                                        <label [attr.for]="mercantil_c2p_token" class="d-sm-none">Clave</label>
+                                                    </div>
+                                                    <button type="button" class="btn btn-outline-primary"  style="width:50px;height: 3.6rem;" data-bind="click:function() { cambiarTipo('mercantil_c2p_token')}"><img data-bind="attr: { src: ojito_ccv }" height="18px" width="18px"/></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div id="done_button" class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:right;">
+                                                <button type="button" class="btn btn-light btn-lg d-none d-sm-inline-block" style="border:1px solid #e0e0e0;" data-bind="click:cleanC2PMercantil">Limpiar</button>
+                                                <button type="button" class="btn btn-primary btn-lg d-none d-sm-inline-block" data-bind="click:function() { payWithoutCommission('','C2P','MOBILE_PAYMENT','MERCANTIL_C2P')}">Procesar</button>
+                                                <div class="d-grid gap-2 d-sm-none">
+                                                    <button type="button" class="btn btn-light btn-lg" style="border:1px solid #e0e0e0;"  data-bind="click:cleanC2PMercantil">Limpiar</button>
+                                                    <button type="button" class="btn btn-primary btn-lg" data-bind="click:function() { payWithoutCommission('','C2P','MOBILE_PAYMENT','MERCANTIL_C2P')}">Procesar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <label class="font-bold">Procesado por:&nbsp;</label>
+                                                <img class="mini-size-img" data-bind="attr: { src: mercantil_img }"/>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <div id="coletilla_mercantil"></div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item" data-bind="if: listP2P">
+                            <h2 class="accordion-header" id="headingPagoMovil">
+                                <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('pagoMovil')}" style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
+                                    <!-- Pago Movil Bancaribe -->
+                                    Validación Pago Móvil
+                                </button>
+                            </h2>
+                            <div id="pagoMovil" class="accordion-collapse collapse" aria-labelledby="headingPagoMovil" data-bs-parent="#metodosDePago">
+                                <div class="accordion-body" style="border:none;">
+                                    <h2 class="font-bold" style="text-align:left;margin-top:0px;">Pago Móvil</h2>
+                                    <form role="form">
+                                        <div class="row">
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <img class="mini-size-img" data-bind="attr: { src: bancaribe_img }" alt="bancaribe">
+                                                <h2 class="font-bold" style="text-transform:uppercase">BANCARIBE</h2>
+                                            </div>
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <h3 class="font-bold" style="text-transform:uppercase">Realizar pago móvil a:</h3>
+                                            </div>
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;font-size: 1.1rem;margin-top: 10px;">
+                                                <b style="text-align: left;" class="font-bold">Número de teléfono: </b><span class="font-regular" data-bind="text: phone_p2p_number"></span>
+                                            </div>
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;font-size: 1.1rem;margin-bottom: 10px;">
+                                                <b style="text-align: left;" class="font-bold">RIF: </b><span class="font-regular" data-bind="text:rif_p2p_number"></span>
+                                            </div>
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                                <h6 class="font-bold" style="text-transform:uppercase; font-size: 1.1rem;">Coloque los datos del pago móvil:</h6>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="p2p_code_phone" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                        <option style="font-size: 14px;" value="414">414</option>
+                                                        <option style="font-size: 14px;" value="424">424</option>
+                                                        <option style="font-size: 14px;" value="412">412</option>
+                                                        <option style="font-size: 14px;" value="416">416</option>
+                                                        <option style="font-size: 14px;" value="426">426</option>
+                                                    </select>
+                                                    <label  [attr.for]="'p2p_code_phone" class="d-none d-sm-inline-block">Cód.Area</label>
+                                                    <label  [attr.for]="'p2p_code_phone" class="d-sm-none">Cód.Area</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="7" class="form-control" id="p2p_phone" name="p2p_phone" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" data-bind="event: { keypress: keypressNumbersInteger }" style="padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'p2p_phone">Nro.Teléfono</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="p2p_type_document" style="padding-top: 23px; font-size: 14px; height: 100%;">
+                                                        <option style="font-size: 14px;" value="V">V</option>
+                                                        <option style="font-size: 14px;" value="E">E</option>
+                                                        <option style="font-size: 14px;" value="J">J</option>
+                                                        <option style="font-size: 14px;" value="G">G</option>
+                                                    </select>
+                                                    <label  [attr.for]="'id_doc_type" class="d-none d-sm-inline-block">Tipo</label>
+                                                    <label  [attr.for]="'id_doc_type" class="d-sm-none">Tipo</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="9" class="form-control" id="p2p_id_doc" name="p2p_id_doc" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" data-bind="event: { keypress: keypressNumbersInteger }" style="padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'p2p_id_doc">Nro.documento</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="12" class="form-control"  id="p2p_monto" name="p2p_monto" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;"  
+                                                    style="border-top-left-radius:0px;border-bottom-left-radius:0px;"
+                                                    data-bind="event: { 
+                                                        keypress:  keypressNumbersInteger, 
+                                                        keyup:  devolverEventMaster, 
+                                                        focus:  moveCursorToEndMaster, 
+                                                        change:  changeAmountMaster, 
+                                                        input:  inputEventMaster,
+                                                      },
+                                                      value: p2p_monto,">
+                                                    <label [attr.for]="'p2p_monto">Monto sugerido</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="margin-bottom:15px;">
+                                                <div class="form-floating">
+                                                    <input type="text" maxlength="12" class="form-control" id="p2p_reference" name="p2p_reference" onpaste="return false;" oncut="return false;" ondrag="return false;" ondrop="return false;" data-bind="event: { keypress: keypressNumbersInteger }" style="padding-top: 30px; padding-bottom: 15px">
+                                                    <label [attr.for]="'p2p_reference">Referencia</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                            <p class="font-regular" style="font-size: small;">
+                                                <a class="font-bold" style="color: coral;text-decoration: none;">
+                                                    Nota: </a>
+                                                        En caso de presentar algún inconveniente, por favor, notifíquelo por vía Ws al siguiente número +58 424-1582177<br>
+                                                <a class="font-bold" style="color: coral;text-decoration: none;">
+                                                    Nota 2: </a>
+                                                    Horario de atención de lunes a viernes de 8:30 am  a 4:30 pm.</p>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div id="done_button" class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:right;">
+                                                <button type="button" class="btn btn-light btn-lg d-none d-sm-inline-block" style="border:1px solid #e0e0e0;" data-bind="click:cleanP2P">Limpiar</button>
+                                                <button type="button" class="btn btn-primary btn-lg d-none d-sm-inline-block" data-bind="click:function() { payWithoutCommission('','P2P','MOBILE_PAYMENT_SEARCH_API','BANCARIBE_MOBILE_PAYMENT_SEARCH')}">Procesar</button>
+                                                <div class="d-grid gap-2 d-sm-none">
+                                                    <button type="button" class="btn btn-light btn-lg" style="border:1px solid #e0e0e0;"  data-bind="click:cleanP2P">Limpiar</button>
+                                                    <button type="button" class="btn btn-primary btn-lg" data-bind="click:function() { payWithoutCommission('','P2P','MOBILE_PAYMENT_SEARCH_API','BANCARIBE_MOBILE_PAYMENT_SEARCH')}">Procesar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-top:15px;">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;display:flex;">
+                                                <label class="font-bold">Procesado por:&nbsp;</label>
+                                                <img class="mini-size-img" data-bind="attr: { src: bancaribe_img }" alt="bancaribe">
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="showPrint" class="col-lg-12 col-md-12 col-sm-12 col-12" data-bind="if: showBillResult">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:left;">
+                    <h4 class="font-bold d-none d-sm-inline-block" style="margin-bottom:0px;padding-bottom:0px;margin-top:0px;">DETALLES DE LA ORDEN DE COMPRA</h4>
+                </div>
+            </div>
+            <div class="row">
+                <div style="margin-top: 20px; padding: 40px 0px 20px 0px;background-color: #F5F5F5;
+                -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.4); -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.4); box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.4);">
+                    <form id="order-view" style="padding:15px;">
+                        <div class="row  pt-3">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                                <h4 class="mb-3">Datos del cliente titular</h4>
+                                <div class="card" style="margin-top:10px;border-radius:5px; border: 1px solid #E5E5E5;">
+                                    <div class="card-body">
+                                        <div class="row texto-movistar">
+                                            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                                                <label data-bind="if:publication_name"><b class="font-light">Producto:&nbsp;</b><span data-bind="text:publication_name"></span></label><br>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 d-flex" style="justify-content: space-between;">
+                                                <label data-bind="if:sequence"><b class="font-light">Nro Orden:&nbsp;</b><span data-bind="text:sequence"></span></label><br>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-12 col-12" style="justify-content: space-between;">
+                                                <label data-bind="if:client_name"><b class="font-light">Nombre:&nbsp;</b><span data-bind="text:client_name"></span></label><br>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-12 col-12 d-flex" style="justify-content: space-between;">
+                                                <label data-bind="if:actual_status"><b class="font-light">Estatus:&nbsp;<span data-bind="text:actual_status"></span></b>
+                                                    <i class="fas fa-check icon_color_green"></i>
+                                                </label>
+                                            </div>                                            
+                                            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                                                <label data-bind="if:client_id_doc"><b class="font-light">Cédula/RIF:&nbsp;</b><span data-bind="text:client_id_doc"></span></label><br>
+                                            </div>                                            
+                                            <div class="col-12">
+                                                <label data-bind="if:client_phone"><b class="font-light">Teléfono de contacto:&nbsp;</b><span data-bind="text:client_phone"></span></label><br>
+                                            </div>
+                                            <div class="col-12">
+                                                <label data-bind="if:client_email"><b class="font-light">Correo electrónico:&nbsp;</b><span data-bind="text:client_email"></span></label><br>
+                                            </div>	
+                                            <div class="col-12">
+                                                <label data-bind="if:created_at"><b class="font-light">Fecha:&nbsp;</b><span data-bind="text:created_at"></span></label>
+                                            </div>	
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row pt-3">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                                <h4 class="mb-3">Detalle del pago</h4>
+                                <div id="detailsPayment" data-bind="if:partialRecibo"></div>
+                                <div class="card" data-bind="if:completeRecibo">
+                                    <div class="card-body" style="padding:20px;">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-12 d-flex">
+                                                <div data-bind="if:collector_bank_thumbnail">
+                                                    <img style="max-width: 6rem !important; height: 32px !important; object-fit: contain !important;" data-bind="attr: { src: collector_bank_thumbnail }" height="40px">
+                                                </div>
+                                                <div style="display:flex;">
+                                                    <div>
+                                                        <h5 class="Poppins-light" style="margin-top:0px;margin-bottom:0px;"><span data-bind="text:collector_bank_name"></span></h5> 
+                                                        <p data-bind="if:payment_ccr">
+                                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:card_type">Método: <b data-bind="text:card_type"></b>&nbsp;&nbsp;&nbsp;</label><br data-bind="if:card_type">		
+                                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:affiliate">Afiliado: <b data-bind="text:affiliate"></b>&nbsp;&nbsp;&nbsp;</label><br data-bind="if:affiliate">
+                                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:terminal">Terminal: <b data-bind="text:terminal"></b>&nbsp;&nbsp;&nbsp;</label><br data-bind="if:terminal">
+                                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:trace">Trace: <b data-bind="text:trace"></b>&nbsp;&nbsp;&nbsp;</label><br data-bind="if:trace">
+                                                        </p>
+                                                        <p data-bind="if:payment_ccr">
+                                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:payment_method">Método: <b data-bind="text:payment_method"></b>&nbsp;&nbsp;&nbsp;</label>		
+                                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:payer_id_doc">RIF: <b data-bind="text:payer_id_doc"></b>&nbsp;&nbsp;&nbsp;</label>		
+                                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:payer_phone">Telefono: <b data-bind="text:payer_phone"></b>&nbsp;&nbsp;&nbsp;</label>		
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:right;">
+                                                <h4 class="Poppins-bold" style="margin-top:0px;margin-bottom:0px;color:#5bc500;" data-bind="if:approval"><span data-bind="text:approval"></span></h4>
+                                                <h4 class="Poppins-bold" style="margin-top:0px;margin-bottom:0px;color:#5bc500;" data-bind="if:external_reference"><span data-bind="text:external_reference"></span></h4>
+                                                <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:#757575;font-size:14px;" data-bind="if:actual_status"><i [class]="actual_status_icon" aria-hidden="true"></i>&nbsp;&nbsp;<span data-bind="text:actual_status"></span></label><br data-bind="if:actual_status">
+                                            </div>
+                                        </div>
+                                        <div style="margin-top:15px;" class="row">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;" data-bind="if:total_amount">
+                                                <h2 class="Poppins-light" style="color:black;margin-bottom:0px;"><label class="Poppins-bold" style="font-size:14px;margin-bottom:0px;">Bs.</label>&nbsp;<span data-bind="text:total_amount"></span></h2>
+                                            </div>
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;color:#9e9e9e;" data-bind="if:publication_name">
+                    `							<h6 class="Poppins-light" style="color:black;margin-top:0px;" ><span data-bind="text:publication_name"></span></h6>
+                                            </div>
+                                        </div>
+                                        <div style="margin-top:15px;" class="row">
+                                            <table id="table-inicio" class="table table-mc-light-blue" style="background:white;border-radius:5px;">
+                                                <tbody>
+                                                    <td>
+                                                        <p class="Poppins-regular">
+                                                            <b>Para</b><br>
+                                                            Telefonica Venezolana C.A.<br>
+                                                            J003439940
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="Poppins-regular">
+                                                            <b>De</b><br>
+                                                            <span data-bind="text:client_name"></span><br>
+                                                            <span data-bind="text:client_id_doc"></span>
+                                                        </p>
+                                                    </td>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div style="margin-top:15px;" class="row">
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:left;">
+                                                <div style="width:100%;">
+                                                    <label class="Poppins-bold">Procesado por:&nbsp;<b data-bind="if:payment_ccr">Consorcio Credicard</b><b data-bind="if:ccr_collector_bank"><span data-bind="text:collector_bank_acronym"></span></b></label>
+                                                    <div data-bind="if:payment_ccr">
+                                                        <img class="mini-size-img" data-bind="attr: { src: credicard_img }" height="40px">
+                                                    </div>
+                                                    <div data-bind="if:payment_method">
+                                                        <img class="mini-size-img" data-bind="attr: { src: collector_bank_thumbnail }" height="40px">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 col-sm-6 col-12" style="text-align:right;">
+                                                <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:paid_at"><span data-bind="text:paid_at"></span></label><br>
+                                                <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:10px;" data-bind="if:sequence">Nº Orden:&nbsp;&nbsp;<span data-bind="text:sequence"></span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                                <h4 class="mb-3">Detalles de la orden</h4>
+                                <div class="table-responsive-vertical shadow-z-1 " style="width:100%;margin-top:15px;">
+                                    <table id="table-inicio" class="table table-mc-light-blue" style="background:white;border-radius:5px;">
+                                        <thead>
+                                            <tr>
+                                                <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;">DESCRIPCIÓN</th>
+                                                <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;text-align:center;">CANTIDAD</th>
+                                                <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;">MONTO</th>
+                                                <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;">IVA(16%)</th>
+                                                <th class="font-bold" style="padding-top:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;padding-left:10px;">TOTAL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr >
+                                                <td data-bind="if:publication_name" data-title="DESCRIPCIÓN"  class="font-regular" style="padding:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;"scope="row">
+                                                    <label data-bind="if:publication_name">&nbsp;<span data-bind="text:publication_name"></span></label>
+                                                    <label data-bind="ifnot:publication_name">&nbsp;</label>
+                                                </td>	
+
+                                                <td data-bind="if:payment_info" data-title="CANTIDAD"  class="font-regular" style="padding:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;text-align:center;"scope="row">
+                                                    &nbsp;1
+                                                </td>
+
+                                                <td data-bind="if:total_converted_amount" data-title="MONTO"  class="font-regular" style="padding:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;"scope="row">
+                                                    <label data-bind="if:total_converted_amount">&nbsp;Bs. <span data-bind="text:total_converted_amount"></span></label>
+                                                    <label data-bind="ifnot:total_converted_amount">&nbsp;</label>
+                                                </td>	 
+ 
+                                                <td data-bind="if:total_iva" data-title="IVA"  class="font-regular" style="padding:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;"scope="row">
+                                                    <label data-bind="if:total_iva">&nbsp;Bs. <span data-bind="text:total_iva"></span></label>
+                                                    <label data-bind="ifnot:total_iva">&nbsp;</label>
+                                                </td>	 
+	 
+                                                <td data-bind="if:total_amount" data-title="TOTAL"  class="font-regular" style="padding:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;"scope="row">
+                                                    <label data-bind="if:total_amount">&nbsp;Bs. <span data-bind="text:total_amount"></span></label>
+                                                    <label data-bind="ifnot:total_amount">&nbsp;</label>
+                                                </td>
+ 
+                                            </tr>
+                                        </tbody>
+                                    </table>	
+                                </div>
+                            </div>
+                            <!-- <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                                <h4 class="mb-3">Detalles del producto</h4>
+                                <div class="card">
+                                    <div class="p-3">
+                                        <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:14px;" data-bind="if:client_phone"><b>Número a recargar:</b>&nbsp;&nbsp;<span data-bind="text:client_phone"></span></label><br data-bind="if:client_phone">
+                                        <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:14px;" data-bind="if:serial"><b>Serial:</b>&nbsp;&nbsp;<span data-bind="text:serial"></span></label><br data-bind="if:serial">
+                                        <label class="Poppins-regular" data-bind="if:expiration_day" style="margin-top:0px;margin-bottom:0px;color:black;font-size:14px;"><b>Fecha de corte:</b>&nbsp;&nbsp;<span data-bind="text:expiration_day"> de cada mes</label><br data-bind="if:expiration_day">                                        
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
+                                    <p class="font-regular">
+                                        <label class="font-regular" style="font-size:13px;"><b class="font-bold"></b>El monto de recarga será cargado en tu cuenta como saldo a favor para renta básica y consumo</label>
+                                    </p>
+                                </div>
+                            </div>                            
+                            <div class="row" data-bind="if:created_at && updated_at">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:right;">
+                                    <p class="font-regular">
+                                        <label style="font-size:13px;" class="font-regular"><b class="font-bold">Creado el:&nbsp;</b><span data-bind="text:created_at"></span></label><br data-bind="if:created_at">
+                                        <label style="font-size:13px;" class="font-regular"><b class="font-bold">Actualizado el:&nbsp;</b><span data-bind="text:updated_at"></span></label><br data-bind="if:updated_at">
+                                    </p>
+                                </div>
+						    </div>
+                        </div>
+                        <div class="row noPrint" style="text-align:right;margin-top:25px;">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-12 margin-conditional">
+                                <button style="border: 0;
+                                background: #019df4;
+                                text-align: center;
+                                border: 1px solid #019df4;
+                                padding: 10px 40px;
+                                outline: none;
+                                color: white;
+                                border-radius: 8px;
+                                transition: 0.25s;
+                                cursor: pointer;
+                                transition: all 0.2s;
+                                text-transform:uppercase; width:100%;" id="printButton" data-bind="click:print" type="button p-2">
+                                    IMPRIMIR
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <br><br><br>
+        <div data-bind="if:showBillResult">
+            <button style="background-color: #019df4; width: 20%;border-radius: 60px; font-size: 16px;border: none; background-position: 10%;@media screen and (max-width: 768px){padding: 16px 48px;font-size: 18px;}" class="btn btn-lg btn-block btn-primary" type="submit" 
+            data-bind="click: placeOrder, attr: {title: $t('Place Order')}, css: {disabled: !isPlaceOrderActionAllowed()}, enable: (getCode() == isChecked())"disabled>Continuar
+            </button>
+        </div>
+        <div class="modal modalDialog" style="min-height: 100vh;" id="payTransactionCredit" role="dialog">
+            <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title font-bold">Confirmar transacción</h5>
+                        <button data-bind="click:function() { closeModal('payTransactionCredit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">                            
+                        </button>
+                    </div>
+                    <div class="modal-body" style="word-wrap: break-word;">
+                        ¿ Estás seguro que deseas procesar la transacción por un monto de: <b class="font-bold" data-bind="text:amountCommission"></b> ?
+                    </div>
+                    <div class="modal-footer" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;">
+                        <button type="button" class="btn btn-danger btn-lg" data-bind="click:function() { closeModal('payTransactionCredit')}" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary btn-lg" data-bs-dismiss="modal" data-bind="click:function() { payWithCommission('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}">Pagar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal modalDialog" style="min-height: 100vh;" id="payTransaction" role="dialog">
+            <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title font-bold">Confirmar transacción</h5>
+                        <button data-bind="click:function() { closeModal('payTransaction')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">                            
+                        </button>
+                    </div>
+                    <div class="modal-body" style="word-wrap: break-word;">
+                        ¿ Estás seguro que deseas procesar la transacción por un monto de: <b class="font-bold" data-bind="text:amountCommission"></b> ?
+                    </div>
+                    <div class="modal-footer" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;">
+                        <button type="button" class="btn btn-danger btn-lg" data-bind="click:function() { closeModal('payTransaction')}" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary btn-lg" data-bind="click:function() { payWithoutCommission2('payTransaction')}" data-bs-dismiss="modal">Pagar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal modalDialog" style="min-height: 100vh;" id="payTransactionDebit" role="dialog">
+            <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title font-bold">Confirmar transacción</h5>
+                        <button data-bind="click:function() { closeModal('payTransactionDebit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">                            
+                        </button>
+                    </div>
+                    <div class="modal-body" style="word-wrap: break-word;">
+                        ¿ Estás seguro que deseas procesar la transacción por un monto de: <b class="font-bold" data-bind="text:amountCommission"></b> ?
+                    </div>
+                    <div class="modal-footer" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;">
+                        <button type="button" class="btn btn-danger btn-lg" data-bind="click:function() { closeModal('payTransactionDebit')}" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary btn-lg" data-bs-dismiss="modal" data-bind="click:function() { payWithCommission('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}">Pagar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal modalDialog" style="min-height: 100vh;" id="msgWarning" role="dialog">
+            <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title font-regular" style="color:#143C62;margin-bottom:0px;margin-top:0px;">Alerta</h3>
+                        <button type="button" data-bind="click:function() { closeModal('msgWarning')}" class="btn-close" ></button>
+                    </div>
+                    <div class="modal-body" style="word-wrap: break-word;">
+                        <p class="font-regular color-message-custom" style="font-size: 1.2rem;" data-bind="text:warningMessage"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-custom-close" data-bind="click:function() { closeModal('msgWarning')}" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal modalDialog" style="min-height: 100vh;" id="msgSuccess" role="dialog">
+            <div class="modal-dialog modal-sm" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title font-regular" style="color:#143C62;margin-bottom:0px;margin-top:0px;">Proceso satisfactorio</h5>
+                        <button type="button" data-bind="click:function() { closeModal('msgSuccess')}" class="btn-close" ></button>
+                    </div>
+                    <div class="modal-body" style="word-wrap: break-word;">
+                        <p class="font-regular color-message-custom" data-bind="text:successMessage"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-custom-close" data-bind="click:function() { closeModal('msgSuccess')}" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
