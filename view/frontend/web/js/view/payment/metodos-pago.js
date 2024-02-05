@@ -30,9 +30,16 @@ define(
         }
 
         function showModal(id) {
-            setTimeout(() => {              
-                document.getElementById(id).style.display = 'block';
-            }, "100");
+            waitDocumentId(id, 5000)
+            .then((elemento) => {
+                elemento.style.display= "block";
+            })
+            .catch((error) => {
+                console.error('Error:', error.message);
+            }); 
+            // setTimeout(() => {              
+            //     document.getElementById(id).style.display = 'block';
+            // }, "100");
         };
 
         function getCardStorage() {
@@ -187,6 +194,13 @@ define(
                 this.mercantil_c2p_bank_value = ko.observable();
                 allBanks().forEach(element => {
                     this.mercantil_c2p_bank.push(element.to_show);
+                });
+                waitDocumentId('agreementsCheckout', 5000)
+                .then((elemento) => {
+                    elemento.style.display= "none";
+                })
+                .catch((error) => {
+                    console.error('Error:', error.message);
                 });
                 this.createOrder();
                 return this;
@@ -344,17 +358,25 @@ define(
                 if (Boolean(getIdDocument())) {
                     documento_id = `${'V'}${addZeros(getIdDocument(), 9)}`
                 }else{
-                    // waitDocumentId('agreementsCheckout', 5000)
-                    // .then((elemento) => {
-                    //     elemento.style.display= "block";
-                    // })
-                    // .catch((error) => {
-                    //     console.error('Error:', error.message);
-                    // }); 
+                    waitDocumentId('agreementsCheckout', 5000)
+                    .then((elemento) => {
+                        elemento.style.display= "block";
+                    })
+                    .catch((error) => {
+                        console.error('Error:', error.message);
+                    });
                     var response = getResponseStorage()
                     this.getOrder(response)
                     return;  
                 }
+                
+                waitDocumentId('agreementsCheckout', 5000)
+                .then((elemento) => {
+                    elemento.style.display= "block";
+                })
+                .catch((error) => {
+                    console.error('Error:', error.message);
+                });
 
                 var tipo_producto = getProductInfo()?.product_name.toUpperCase();
                 if (tipo_producto=="PREPAGO") {
@@ -394,6 +416,13 @@ define(
                         this.warningMessage(processMessageError(response,mensajeAll));
                         return;                    
                     }else{
+                        waitDocumentId('agreementsCheckout', 5000)
+                        .then((elemento) => {
+                            elemento.style.display= "block";
+                        })
+                        .catch((error) => {
+                            console.error('Error:', error.message);
+                        });
                         localStorage.setItem('response-sequence', JSON.stringify(response));
                         this.confirmOrder(response);                       
                     }
@@ -431,13 +460,6 @@ define(
                         this.p2p_monto().replace('.', ','); 
                         if (!(response?.order?.payments.length==0 || response?.order?.payments.length==null || response?.order?.payments==[] || response?.order?.payments==undefined) && !response?.order?.paid) {                                
                             this.payments(response?.order?.payments)
-                            // waitDocumentId('agreementsCheckout', 5000)
-                            // .then((elemento) => {
-                            //     elemento.style.display= "none";
-                            // })
-                            // .catch((error) => {
-                            //     console.error('Error:', error.message);
-                            // });
                             response?.collect_methods.forEach(element => {
                                 if (element.credential_service=="BANCARIBE_MOBILE_PAYMENT_SEARCH") {
                                     this.phone_p2p_number(element?.phone);
@@ -451,6 +473,8 @@ define(
                     }
                 });
             },
+
+            //Verificar métodos de pago disponibles
 
             validatePaymentMethods : function(response) {
                 if (Boolean(response)) {
@@ -480,6 +504,13 @@ define(
                                 }
                             });                    
                         }else{
+                            waitDocumentId('agreementsCheckout', 5000)
+                            .then((elemento) => {
+                                elemento.style.display= "block";
+                            })
+                            .catch((error) => {
+                                console.error('Error:', error.message);
+                            }); 
                             this.setReciboInfo(response.order);
                         }                        
                     }                    
@@ -1358,6 +1389,13 @@ define(
                             this.warningMessage(processMessageError(response,mensajeAll));
                             return;                             
                         }else{
+                            waitDocumentId('agreementsCheckout', 5000)
+                            .then((elemento) => {
+                                elemento.style.display= "none";
+                            })
+                            .catch((error) => {
+                                console.error('Error:', error.message);
+                            });
                             this.setReciboInfo(response);
                         }
                     });
@@ -1731,6 +1769,13 @@ define(
                             this.warningMessage(processMessageError(response,mensajeAll));
                             return;                             
                         }else{
+                            waitDocumentId('agreementsCheckout', 5000)
+                            .then((elemento) => {
+                                elemento.style.display= "none";
+                            })
+                            .catch((error) => {
+                                console.error('Error:', error.message);
+                            });
                             this.cleanP2P();
                             closeAll();
                             this.showReciboPartial(response);
@@ -1751,19 +1796,22 @@ define(
                     this.listP2P(true); 
                     this.p2p_pay_validation(true);
                     var montoTotal = [];
+                    waitDocumentId('reciboPartial', 5000)
+                    .then((elemento) => {
+                        elemento.innerHTML = `<tr></tr>`;
+                    })
+                    .catch((error) => {
+                        console.error('Error:', error.message);
+                    });
                     response.payments.forEach(element => {
-                        waitDocumentId('reciboPartial', 5000)
-                        .then((elemento) => {
-                            elemento.innerHTML = `<tr></tr>`;
-                        })
-                        .catch((error) => {
-                            console.error('Error:', error.message);
-                        });
                         montoTotal.push(element?.amount);
                         var result = montoTotal.reduce((a, b) => a + b, 0);
                         var saveResult = response.total-result;                       
                         this.p2p_monto(saveResult.toFixed(2));                       
-                        var innerRecibo;
+                        waitDocumentId('reciboPartial', 5000)
+                        .then((elemento) => {
+                            // elemento.innerHTML = `<tr></tr>`;
+                            var innerRecibo;
                             innerRecibo = `
                                 <tr>
                                     <td data-title="FECHA"  class="font-regular" style="padding:10px;padding-bottom:10px;word-wrap: break-word;font-size:13px;"scope="row">
@@ -1779,8 +1827,6 @@ define(
                                         <label>&nbsp;Bs. <span>${element?.amount}</span></label>                                                            
                                     </td>
                                 </tr>`
-                        waitDocumentId('reciboPartial', 5000)
-                        .then((elemento) => {
                             elemento.innerHTML += innerRecibo;
                         })
                         .catch((error) => {
