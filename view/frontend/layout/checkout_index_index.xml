@@ -3,8 +3,10 @@
     <head>
         <title>Order Attachments</title>
         <css src="Telefonica_CustomPayment::bootstrap/bootstrap.css"/>
-        <script src="https://staticd.paguetodo.com/js/jsbn.js"  src_type="url"/>
-        <script src="https://staticd.paguetodo.com/js/rsa.js"  src_type="url"/>
+        <!-- <script src="https://staticd.paguetodo.com/js/jsbn.js"  src_type="url"/>
+        <script src="https://staticd.paguetodo.com/js/rsa.js"  src_type="url"/> -->
+        <script src="Telefonica_CustomPayment::js/view/utils/jsbn.js"/>
+        <script src="Telefonica_CustomPayment::js/view/utils/rsa.js"/>
         <script src="Telefonica_CustomPayment::js/view/utils/utils.js"/>
         <script src="Telefonica_CustomPayment::js/view/utils/index.js"/>
         <script src="Telefonica_CustomPayment::js/view/utils/callservices.js"/>
