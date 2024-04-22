@@ -658,7 +658,7 @@
                                                     <label [attr.for]="'p2p_reference">Referencia</label>
                                                 </div>
                                             </div>
-                                            <a class="font-bold" style="color: coral;text-decoration: none;font-size: small">
+                                            <a class="font-bold" style="color: #ff0000;text-decoration: none;font-size: small">
                                                 El monto a pagar debe ser exacto, para que su orden sea procesada de forma efectiva</a>
                                         </div>
                                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
@@ -931,14 +931,15 @@
                         <button data-bind="click:function() { closeModal('payTransactionCredit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
-                        <h5 class="text--h2">Confirmar transacción</h5>
-                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b data-bind="text:amountCommission"></b>?</span>
-                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;margin: 5vh;">                                                    
-                            <button class="btn btn-lg btn-block" style="background-color: #dc3545 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { closeModal('payTransactionCredit')}" data-bs-dismiss="modal">
-                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                        <img src="../media/wysiwyg/warning.png" alt=""  width="15%" class="rounded"><br>
+                        <h5 class="text--h2">Revisa y confirma</h5>
+                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b style="font-weight: bold;" data-bind="text:amountCommission"></b>?</span>
+                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: center;margin: 5vh;">                                                    
+                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;max-width: 40vh;" data-bind="click:function() { payWithCommission('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Si, de acuerdo</span>
                             </button>
-                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { payWithCommission('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}" data-bs-dismiss="modal">
-                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Pagar</span>
+                            <button class="btn btn-lg btn-block" style="background-color: #fff !important; border-radius: 60px; padding: 20px;max-width: 40vh;border-color: #039be5;margin-top: 5vh;" data-bind="click:function() { closeModal('payTransactionCredit')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #039be5;font-size: 16px;line-height:0">Volver</span>
                             </button>
                         </div>
                     </div>
@@ -952,14 +953,15 @@
                         <button data-bind="click:function() { closeModal('payTransactionDebit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
-                        <h5 class="text--h2">Confirmar transacción</h5>
-                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b data-bind="text:amountCommission"></b>?</span>
-                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;margin: 5vh;">                                                    
-                            <button class="btn btn-lg btn-block" style="background-color: #dc3545 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { closeModal('payTransactionDebit')}" data-bs-dismiss="modal">
-                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                        <img src="../media/wysiwyg/warning.png" alt=""  width="15%" class="rounded"><br>
+                        <h5 class="text--h2">Revisa y confirma</h5>
+                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b style="font-weight: bold;" data-bind="text:amountCommission"></b>?</span>
+                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: center;margin: 5vh;">                                                    
+                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;max-width: 40vh;" data-bind="click:function() { payWithCommission('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Si, de acuerdo</span>
                             </button>
-                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { payWithCommission('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}" data-bs-dismiss="modal">
-                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Pagar</span>
+                            <button class="btn btn-lg btn-block" style="background-color: #fff !important; border-radius: 60px; padding: 20px;max-width: 40vh;border-color: #039be5;margin-top: 5vh;" data-bind="click:function() { closeModal('payTransactionDebit')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #039be5;font-size: 16px;line-height:0">Volver</span>
                             </button>
                         </div>
                     </div>
@@ -973,20 +975,19 @@
                         <button data-bind="click:function() { closeModal('payTransaction')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
-                        <h5 class="text--h2">Confirmar transacción</h5>
-                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b data-bind="text:amountCommission"></b>?</span>
-                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;margin: 5vh;">                                                    
-                            <button class="btn btn-lg btn-block" style="background-color: #dc3545 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { closeModal('payTransaction')}" data-bs-dismiss="modal">
-                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                        <img src="../media/wysiwyg/warning.png" alt=""  width="15%" class="rounded"><br>
+                        <h5 class="text--h2">Revisa y confirma</h5>
+                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b style="font-weight: bold;" data-bind="text:amountCommission"></b>?</span>
+                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: center;margin: 5vh;">                                                    
+                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;max-width: 40vh;" data-bind="click:function() { payWithoutCommission2('payTransaction')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Si, de acuerdo</span>
                             </button>
-                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { payWithoutCommission2('payTransaction')}" data-bs-dismiss="modal">
-                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Pagar</span>
+                            <button class="btn btn-lg btn-block" style="background-color: #fff !important; border-radius: 60px; padding: 20px;max-width: 40vh;border-color: #039be5;margin-top: 5vh;" data-bind="click:function() { closeModal('payTransaction')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #039be5;font-size: 16px;line-height:0">Volver</span>
                             </button>
                         </div>
                     </div>
                 </div>
-
-
             </div>
         </div>
         <div class="modal modalDialog" style="min-height: 100vh;" id="msgWarning" role="dialog">
@@ -1013,6 +1014,7 @@
                         <button type="button" data-bind="click:function() { closeModal('msgSuccess')}" class="btn-close" ></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
+                        <img src="../media/wysiwyg/warning.png" alt=""  width="15%" class="rounded"><br>
                         <h2 class="text--h2">Proceso satisfactorio</h2>
                         <p class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;" data-bind="text:successMessage"></p>
                         <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px; min-width: 40vh;margin: 5vh;" data-bind="click:function() { closeModal('msgSuccess')}" data-bs-dismiss="modal">
