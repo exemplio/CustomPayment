@@ -35,6 +35,9 @@
                             </table>	
                         </div>
                     </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="margin-top:15px;margin-bottom: 30px;">
+                        <h2>Elige tu método de pago</h2>
+                    </div>
                     <div class="accordion" id="metodosDePago">
                         <div class="accordion-item" data-bind="if: listTDDCredicard">
                             <h2 class="accordion-header" id="headingTDC">
@@ -646,7 +649,7 @@
                                                         input:  inputEventMaster,
                                                       },
                                                       value: p2p_monto,">
-                                                    <label [attr.for]="'p2p_monto">Monto sugerido</label>
+                                                    <label [attr.for]="'p2p_monto">Monto exacto a pagar</label>
                                                 </div>
                                             </div>
                                             <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="margin-bottom:15px;">
@@ -655,6 +658,8 @@
                                                     <label [attr.for]="'p2p_reference">Referencia</label>
                                                 </div>
                                             </div>
+                                            <a class="font-bold" style="color: coral;text-decoration: none;font-size: small">
+                                                El monto a pagar debe ser exacto, para que su orden sea procesada de forma efectiva</a>
                                         </div>
                                         <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" style="text-align:center;">
                                             <p class="font-regular" style="font-size: small;">
@@ -911,44 +916,31 @@
                 </div>
             </div>
         </div>
-        <br><br><br>
+        <br>
         <div data-bind="if:showBillResult">
-            <button style="background-color: #019df4; width: 20%;border-radius: 60px; font-size: 16px;border: none; background-position: 10%;@media screen and (max-width: 768px){padding: 16px 48px;font-size: 18px;}" class="btn btn-lg btn-block btn-primary" type="submit" 
-            data-bind="click: placeOrder, attr: {title: $t('Place Order')}, css: {disabled: !isPlaceOrderActionAllowed()}, enable: (getCode() == isChecked())"disabled>Continuar
+            <!-- <button style="background-color: #019df4; width: 20%;border-radius: 60px; font-size: 16px;border: none; background-position: 10%;@media screen and (max-width: 768px){padding: 16px 48px;font-size: 18px;}" class="btn btn-lg btn-block btn-primary" type="submit"  -->
+            <button style="background-color: #039be5; border-radius: 60px; padding: 30px;border-color: #039be5 !important;" class="btn btn-lg btn-block btn-primary" type="submit" 
+            data-bind="click: placeOrder, attr: {title: $t('Place Order')}, css: {disabled: !isPlaceOrderActionAllowed()}, enable: (getCode() == isChecked())"disabled>
+            <span style="color: #fff;">Continuar</span>
             </button>
         </div>
         <div class="modal modalDialog" style="min-height: 100vh;" id="payTransactionCredit" role="dialog">
             <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title font-bold">Confirmar transacción</h5>
-                        <button data-bind="click:function() { closeModal('payTransactionCredit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">                            
-                        </button>
+                        <button data-bind="click:function() { closeModal('payTransactionCredit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
-                        ¿ Estás seguro que deseas procesar la transacción por un monto de: <b class="font-bold" data-bind="text:amountCommission"></b> ?
-                    </div>
-                    <div class="modal-footer" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;">
-                        <button type="button" class="btn btn-danger btn-lg" data-bind="click:function() { closeModal('payTransactionCredit')}" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary btn-lg" data-bs-dismiss="modal" data-bind="click:function() { payWithCommission('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}">Pagar</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal modalDialog" style="min-height: 100vh;" id="payTransaction" role="dialog">
-            <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title font-bold">Confirmar transacción</h5>
-                        <button data-bind="click:function() { closeModal('payTransaction')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">                            
-                        </button>
-                    </div>
-                    <div class="modal-body" style="word-wrap: break-word;">
-                        ¿ Estás seguro que deseas procesar la transacción por un monto de: <b class="font-bold" data-bind="text:amountCommission"></b> ?
-                    </div>
-                    <div class="modal-footer" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;">
-                        <button type="button" class="btn btn-danger btn-lg" data-bind="click:function() { closeModal('payTransaction')}" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary btn-lg" data-bind="click:function() { payWithoutCommission2('payTransaction')}" data-bs-dismiss="modal">Pagar</button>
+                        <h5 class="text--h2">Confirmar transacción</h5>
+                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b data-bind="text:amountCommission"></b>?</span>
+                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;margin: 5vh;">                                                    
+                            <button class="btn btn-lg btn-block" style="background-color: #dc3545 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { closeModal('payTransactionCredit')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                            </button>
+                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { payWithCommission('credit_nro_tarjeta','TDC','TDC_API','CREDICARD_PAGOS_TDC')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Pagar</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -957,48 +949,75 @@
             <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title font-bold">Confirmar transacción</h5>
-                        <button data-bind="click:function() { closeModal('payTransactionDebit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">                            
-                        </button>
+                        <button data-bind="click:function() { closeModal('payTransactionDebit')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
-                        ¿ Estás seguro que deseas procesar la transacción por un monto de: <b class="font-bold" data-bind="text:amountCommission"></b> ?
-                    </div>
-                    <div class="modal-footer" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;">
-                        <button type="button" class="btn btn-danger btn-lg" data-bind="click:function() { closeModal('payTransactionDebit')}" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary btn-lg" data-bs-dismiss="modal" data-bind="click:function() { payWithCommission('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}">Pagar</button>
+                        <h5 class="text--h2">Confirmar transacción</h5>
+                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b data-bind="text:amountCommission"></b>?</span>
+                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;margin: 5vh;">                                                    
+                            <button class="btn btn-lg btn-block" style="background-color: #dc3545 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { closeModal('payTransactionDebit')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                            </button>
+                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { payWithCommission('debit_nro_tarjeta','TDD','TDD_API','CREDICARD_PAGOS_TDD')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Pagar</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="modal modalDialog" style="min-height: 100vh;" id="payTransaction" role="dialog">
+            <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button data-bind="click:function() { closeModal('payTransaction')}" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="word-wrap: break-word;">
+                        <h5 class="text--h2">Confirmar transacción</h5>
+                        <span class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;">¿ Estás seguro que deseas procesar la transacción por un monto de: <b data-bind="text:amountCommission"></b>?</span>
+                        <div class="row" style="padding-top: 1.3rem;display: flex;justify-content: space-evenly;margin: 5vh;">                                                    
+                            <button class="btn btn-lg btn-block" style="background-color: #dc3545 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { closeModal('payTransaction')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                            </button>
+                            <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px;width: 50%;" data-bind="click:function() { payWithoutCommission2('payTransaction')}" data-bs-dismiss="modal">
+                                <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Pagar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
             </div>
         </div>
         <div class="modal modalDialog" style="min-height: 100vh;" id="msgWarning" role="dialog">
             <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h3 class="modal-title font-regular" style="color:#143C62;margin-bottom:0px;margin-top:0px;">Alerta</h3>
                         <button type="button" data-bind="click:function() { closeModal('msgWarning')}" class="btn-close" ></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
-                        <p class="font-regular color-message-custom" style="font-size: 1.2rem;" data-bind="text:warningMessage"></p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-custom-close" data-bind="click:function() { closeModal('msgWarning')}" data-bs-dismiss="modal">Cerrar</button>
+                        <img src="../media/wysiwyg/warning.png" alt=""  width="15%" class="rounded"><br>
+                        <h2 class="text--h2">Alerta</h2>
+                        <p class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;" data-bind="text:warningMessage"></p>
+                        <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px; min-width: 40vh;margin: 5vh;" data-bind="click:function() { closeModal('msgWarning')}" data-bs-dismiss="modal">
+                            <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
         <div class="modal modalDialog" style="min-height: 100vh;" id="msgSuccess" role="dialog">
-            <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-dialog modal-sm" style=" margin-top: 5rem;" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title font-regular" style="color:#143C62;margin-bottom:0px;margin-top:0px;">Proceso satisfactorio</h5>
                         <button type="button" data-bind="click:function() { closeModal('msgSuccess')}" class="btn-close" ></button>
                     </div>
                     <div class="modal-body" style="word-wrap: break-word;">
-                        <p class="font-regular color-message-custom" data-bind="text:successMessage"></p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-custom-close" data-bind="click:function() { closeModal('msgSuccess')}" data-bs-dismiss="modal">Cerrar</button>
+                        <h2 class="text--h2">Proceso satisfactorio</h2>
+                        <p class="text--h2 font-regular color-message-custom" style="font-size: 1.2rem;" data-bind="text:successMessage"></p>
+                        <button class="btn btn-lg btn-block" style="background-color: #039be5 !important; border-radius: 60px; padding: 20px; min-width: 40vh;margin: 5vh;" data-bind="click:function() { closeModal('msgSuccess')}" data-bs-dismiss="modal">
+                            <span class="text--h2" style="color: #fff;font-size: 16px;line-height:0">Cerrar</span>
+                        </button>
                     </div>
                 </div>
             </div>

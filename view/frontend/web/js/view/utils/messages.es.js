@@ -125,5 +125,6 @@
 	"invalid_card_number":"Número de tarjeta inválido",
 	"failed_to_get_token_from_bancaribe_payment_api":"Fallo al obtener el token de Bancaribe",
 	"duplicated_pay":"Pago duplicado",
-	"MOBILE_PAYMENT_SEARCH_API":"Pago móvil"
+	"MOBILE_PAYMENT_SEARCH_API":"Pago móvil",
+	"movistar_sales_order_must_have_the_same_client_type_as_publication":"La orden debe ser del mismo tipo que la publicación"
 };
