@@ -379,10 +379,18 @@ define(
                 });
 
                 var tipo_producto = getProductInfo()?.product_name.toUpperCase();
-                if (tipo_producto=="PREPAGO") {
-                    tipo_producto = "ECOMMERCE_B2C"                    
-                } else {
-                    tipo_producto = "ECOMMERCE_B2C_POSTPAID"                
+                switch (tipo_producto) {
+                    case "PREPAGO":
+                        tipo_producto = "ECOMMERCE_B2C"                    
+                    break;
+                    case "POSPAGO":          
+                        tipo_producto = "ECOMMERCE_B2C_POSTPAID"                
+                    break;            
+                    case "REPOSICION":          
+                        tipo_producto = "ECOMMERCE_B2C"                
+                    break;            
+                    default:
+                        break;
                 }
                 var sku_id = getProductInfo()?.product_sku;
                 if (Boolean(shippingMethods?.newCustomerBillingAddress)) {
