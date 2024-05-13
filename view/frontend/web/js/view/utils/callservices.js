@@ -1,5 +1,4 @@
 	var _url = getApi();
-	var http = http;
 	var loading = loading;
 	var timeout="120000";
 	var enlace_auth='';
@@ -72,6 +71,10 @@
 			}break;
 			case 'get-order-movistar':{
 				request=callServices(_url+url_open+'/movistar_sales_open/order'+querys,"GET",headers);
+				return request;
+			}break; 
+			case 'update-mercadolibre-id':{
+				request=callServices(_url+url_open+'/movistar_sales_open/change_order_external_id_open'+querys,"PUT",headers);
 				return request;
 			}break; 
 			default:{

@@ -350,7 +350,7 @@ define(
 
             createOrder : function () {
                 let shippingMethods = this.getShippingMethods();
-                var query = `?app-id=${getClient()}&user_email=prueba@gmail.com&country=VE`;
+                var query = `?app-id=${getClient()}&user_email=${shippingMethods?.validatedEmailValue}&country=VE`;
                 const regex = /^0+/;
                 var mensajeAll = translate("message_err_1");
                 var data;
@@ -392,6 +392,7 @@ define(
                     default:
                         break;
                 }
+
                 var sku_id = getProductInfo()?.product_sku;
                 if (Boolean(shippingMethods?.newCustomerBillingAddress)) {
                     if(regex.test(shippingMethods?.newCustomerBillingAddress?.telephone)){
@@ -519,6 +520,7 @@ define(
                             .catch((error) => {
                                 console.error('Error:', error.message);
                             }); 
+                            this.placeOrder();
                             this.setReciboInfo(response.order);
                         }                        
                     }                    
@@ -1404,6 +1406,7 @@ define(
                             .catch((error) => {
                                 console.error('Error:', error.message);
                             });
+                            this.placeOrder();
                             this.setReciboInfo(response);
                         }
                     });
@@ -1842,6 +1845,7 @@ define(
                         });        
                     });                              
                 }else{
+                    this.placeOrder();
                     this.setReciboInfo(response);
                 }
             },
