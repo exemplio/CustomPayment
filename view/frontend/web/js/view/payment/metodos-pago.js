@@ -105,8 +105,8 @@ define(
 
             //Inicializacion de variables
 
-            ojito_pin : getDemo() + "login/assets/images/eye-fill.svg",
-            ojito_ccv : getDemo() + "login/assets/images/eye-fill.svg",
+            ojito_pin : "../media/wysiwyg/ojito_pin.svg",
+            ojito_ccv : "../media/wysiwyg/ojito_ccv.svg",
             master_img : getStatic() + "images/thumbnails/issuingBank/master_card.png",  
             mercantil_img : getStatic() + "images/mercantil.png",
             bancaribe_img : getStatic() + "images/thumbnails/issuingBank/bancaribe.png",

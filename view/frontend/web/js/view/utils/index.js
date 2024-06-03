@@ -1,5 +1,5 @@
 function getStatic(){
-	return "http://staticd.paguetodo.com/"
+	return "http://static.paguetodo.com/"
 }
 function getApi(){
 	// return "https://apid.paguetodo.com/demo/" //--> demo
