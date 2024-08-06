@@ -1,0 +1,319 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+?>
+<?php /** @var $block \Magento\Checkout\Block\Onepage\Success */ ?>
+
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$order = $objectManager->create('Magento\Sales\Model\Order')->load($block->getOrderId()); // pass orderId
+$orderUpload = $objectManager->get('Meetanshi\OrderUpload\Block\Sales\Order\View\Fileuploads');
+
+if($order->getOrderId()){
+    $firstname      = $order->getCustomerFirstname();
+    $lastname       = $order->getCustomerLastname();
+    $customer_email = $order->getCustomerEmail();
+    $order_id       = $order->getOrderId();
+    
+    echo "<script>";
+    echo "localStorage.setItem('order-id', '" . $order_id . "');";
+    echo "</script>";
+
+    $files = $orderUpload->getAttachedFiles($order);
+    $identity_document = '';
+
+    foreach ($files as $file) {
+        $id_number = $file['id_number'];
+        $passport_number = $file['passport_number'];
+
+        if (empty($id_number)) {
+            $identity_document = $passport_number;
+        } else {
+            $identity_document = $id_number;
+        }
+    }
+
+?>
+
+<input type="hidden" name="nombre" id="nombre" value="<?php echo $firstname ?>">
+<input type="hidden" name="apellido" id="apellido" value="<?php echo $lastname ?>">
+<input type="hidden" name="cedula" id="cedula" value="<?php echo $identity_document ?>">
+<input type="hidden" name="correo" id="correo" value="<?php echo $customer_email ?>">
+<input type="hidden" name="idcompra" id="idcompra" value="<?php echo $order_id ?>">
+
+<?php
+} ?>
+
+
+<h1 class="attribute title text--h1">No cierres esta ventana</h1>
+
+<div class="attribute instructions">
+    <p class="text--p">Uno de nuestros asesores te ayudará a terminar tu compra.</p>
+    <p class="head-paragraph"><b>Número de pedido: </b> <?php echo $order_id ?> </p>
+</div>
+
+               <!--icon-->
+                <div class="alert alert-info">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+                        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
+                      </svg>
+                    <strong><i class="bi bi-info-circle-fill"></i></strong><b>Importante:</b> en caso de información o seguimiento de tu orden de compra, por favor escribe a appmovistartm.ve@telefonica.com, asunto: Tienda Movistar, nos indicas tus datos y número de orden y nos comunicaremos contigo en un lapso no mayor a 48 horas.
+                </div>
+                <!--end info-->
+
+<script src="https://apps.mypurecloud.com/widgets/9.0/cxbus.min.js"
+    onload="javascript:CXBus.configure({debug:false,pluginsPath:'https://apps.mypurecloud.com/widgets/9.0/plugins/'}); CXBus.loadPlugin('widgets-core');"></script>
+
+<script type="text/javascript">
+
+
+    let v_nombre = document.getElementById("nombre").value;
+    let v_apellido = document.getElementById("apellido").value;
+    let v_cedula = document.getElementById("cedula").value;
+    let v_idcompra = document.getElementById("idcompra").value;
+
+    window._genesys = {
+        widgets: {
+            main: {
+                themes: {
+                    dark: "cx-theme-dark",
+                    light: "cx-theme-light",
+                    blue: "cx-theme-blue",
+                    red: "cx-theme-red",
+                },
+                theme: "blue",
+                lang: "es",
+                i18n: "widgets-es.i18n.json",
+            },
+            webchat: {
+                transport: {
+                    type: "purecloud-v2-sockets",
+                    dataURL: "https://api.usw2.pure.cloud",
+                    deploymentKey: "e0ff0ea5-03b9-4fc6-a03d-814bc81a6cd9",
+                    orgGuid: "28e42d91-db2b-4a03-9bf7-5b39a8f0b89f",
+                },
+                userData: {
+                    firstName: v_nombre,
+                    lastName: v_apellido,
+                    chat_cedula: v_cedula,
+                    chat_idcompra: v_idcompra,
+                },
+            },
+        },
+    };
+
+    var customPlugin = CXBus.registerPlugin("Custom");
+</script>
+
+<script type="text/javascript">
+    let v_email = document.getElementById("correo").value;
+    function getAdvancedConfig() {
+        return {
+            form: {
+                autoSubmit: true,
+                email: v_email,
+            },
+        };
+    }
+</script>
+
+<style>
+    .center {
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        height: 200px;
+    }
+</style>
+
+<div class="center">
+    <div class="attribute card-instructions">
+        <div class="instructions__image">
+            <img src="<?php echo $block->getViewFileUrl('images/icons/icon-hourglass.png'); ?>" id="chatImage" alt="Icono de reloj de arena">
+        </div>
+        <div class="instructions__content">
+            <p class="instructions__title" id="titleInstructions">El chat se abrirá automaticamente en:</p>
+            <span class="instructions__timer" id="timerChat">5 segundos</span>
+            <button type="button"  class="instructions__button" id="chat-button" onclick="customPlugin.command('WebChat.open', getAdvancedConfig());">
+                Inciar chat ahora
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = updateTimer;
+    var totalTime = 5;
+    function updateTimer() {
+        document.getElementById('timerChat').innerHTML = totalTime + ' segundos';
+        changeOrderId();
+        if ( totalTime == 0 ) {
+            document.getElementById('chatImage').src= "<?php echo $block->getViewFileUrl('images/icons/icon-active-chat.png'); ?>";
+            document.getElementById('titleInstructions').innerHTML = 'Chat en vivo activo';
+            document.getElementById('timerChat').remove();
+            document.getElementById('chat-button').click();
+            document.getElementById('chat-button').style.display = 'none';
+        } else {
+            totalTime-= 1;
+            setTimeout('updateTimer()', 1000);
+        }
+    }
+</script>
+
+<div id="showPrint" class="col-lg-12 col-md-12 col-sm-12 col-12" >
+</div><br><br><br><br><br>
+
+<script>
+    // window.onload = changeOrderId;
+    function getResponseStorage() {
+        var info = localStorage.getItem("response-sequence");
+        return JSON.parse(info);            
+    };
+    function getOrderId() {
+        var info = localStorage.getItem("order-id");
+        return JSON.parse(info);            
+    };
+    function changeOrderId() {
+        var query = `?realm=${getResponseStorage().realm}&business_id=${getResponseStorage().business_id}&user_id=${getResponseStorage().id}&user_email=${getResponseStorage().client_email}&id=${getResponseStorage().id}&new_mercado_libre_id=${getOrderId()}`;                            
+        callServicesHttp('update-mercadolibre-id',query).then((response) => {
+            if (Boolean(response.code)) {
+                return;                    
+            }else{
+                showReceipt(response)
+            }
+        })
+    }
+</script>
+
+<script>
+    function showReceipt(payment_info){
+        var paymentType;  
+        var content;
+        var method_pago;
+        var publication_info = payment_info;
+        var actual_status;
+        var actual_status_icon;
+        if (publication_info?.canceled == true) {
+            actual_status = "CANCELADO";
+            actual_status_icon= "fas fa-times icon_color_red";
+        }else if (publication_info?.paid == true){
+            actual_status = "PAGADO";
+            actual_status_icon= "fas fa-check icon_color_green";
+        }else if (publication_info?.confirmed === true && publication_info?.paid === false && publication_info?.canceled === false){
+            actual_status = "CONFIRMADO";
+            actual_status_icon= "fas fa-clock icon_color_blue";
+        }else if (publication_info?.confirmed === false && publication_info?.paid === false && publication_info?.canceled === false){
+            actual_status = "PENDIENTE";
+            actual_status_icon= "fas fa-clock icon_color_blue";
+        }else if (publication_info?.confirmed === true && publication_info?.paid === true && publication_info?.canceled === false){
+            actual_status = "PAGADO";
+            actual_status_icon= "fas fa-check icon_color_green";
+        }else if (publication_info?.confirmed === true && publication_info?.paid === false && publication_info?.canceled === true){
+            actual_status = "CANCELADO";
+            actual_status_icon= "fas fa-times icon_color_red";
+        }
+        publication_info?.payments.forEach(element => {     
+            if (!(element?.payment_method==null || element?.payment_method==undefined || element?.payment_method=="")) {
+                method_pago=`<label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Método de pago:&nbsp;<b>${translate(element?.payment_method.trim().toLowerCase())}</b></b><br>`
+            }else{
+                method_pago="";                                         
+            }       
+        content =
+        `<div id="showPrint" class="col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="row">
+                <form id="order-view" style="padding:15px;">
+                    <div style="margin-top:15px;background-color:#fff;overflow-x: auto !important;padding-top: 20px;" class="row">                                                                
+                        <table id="table-inicio" class="table table-mc-light-blue" style="width:80%; border-radius:5px;">
+                            <tbody>
+                            <div class="" style=" text-align:center; margin: 0 auto;">
+                                <img  style="width: 50px; height: 50px;" src="<?php echo $block->getViewFileUrl('images/icons/icon-check25.png'); ?>" alt="Title Image">
+                                <h5>¡Tu Pago fue validado!</h5>
+                            </div><br>
+                            <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Información detallada:</b><br> 
+                            <td>                                  
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Número de referencia:&nbsp;<b>${element?.payer_reference}</b></b><br> 
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Banco:&nbsp;<b>${element?.collector_bank_name}</b></b><br> 
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Monto:&nbsp;</b><b>${parseAmount(element?.amount)}</b></b></label><br>
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Nro Orden:&nbsp;</b><b>${publication_info?.order_mercado_libre_id}</b></b></label><br>
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Estatus:&nbsp;<b>${actual_status}</b></b><br>`
+                                    +method_pago+
+                                    `<label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Fecha:&nbsp;</b><b>${formattingDate(publication_info?.info?.created_at)}</b></label>                                        
+                                        <i class="fas fa-check icon_color_green"></i>
+                                    </label><br>
+                                </td>
+                                <td>                                    
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Datos del cliente titular:&nbsp;</b><b></label><br>
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Nombre:&nbsp;</b><b>${publication_info?.client_name}</b></label><br>
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Cédula/RIF:&nbsp;</b><b>${publication_info?.client_id_doc}</b></label><br>
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Teléfono de contacto:&nbsp;</b><b>${publication_info?.client_phone}</b></label><br>
+                                    <label><b class="font-light" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Correo electrónico:&nbsp;</b><b>${publication_info?.client_email}</b></label><br>
+                                </td>                             
+                        </table><br><br>
+                        <h6 class="mb-3" style="font-weight: bold;">Detalles de la orden</h6><br>
+                        <table style="width: 100%;border-collapse: collapse;">
+                            <thead style="background-color: #9d9d9d;">
+                            <tr style="color: #fff;">
+                                <th style="padding: 10px;text-align: left;font-size:12px;">Orden de compra</th>
+                                <th style="padding: 10px;text-align: left;font-size:12px;">Producto</th>
+                                <th style="padding: 10px;text-align: left;font-size:12px;">Cantidad</th>
+                                <th style="padding: 10px;text-align: left;font-size:12px;">Precio</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td style="padding-left: 10px;padding-right: 10px;text-align: left;font-size:12px;">${publication_info?.order_mercado_libre_id}</td>
+                                <td style="padding-left: 10px;padding-right: 10px;text-align: left;font-size:12px;">${publication_info?.publication_name}</td>
+                                <td style="padding-left: 10px;padding-right: 10px;text-align: left;font-size:12px;">1</td>
+                                <td style="padding-left: 10px;padding-right: 10px;text-align: left;font-size:12px;"><b>Subtotal: </b><span>${publication_info?.total-(publication_info?.total*0.16)}</span></td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td style="padding-left: 10px;padding-right: 10px;text-align: left;">
+                                <b style="font-size:12px;">IVA(16%): </b><span style="font-size:12px;">${publication_info?.total*0.16}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td style="padding-left: 10px;padding-right: 10px;padding-bottom: 10px; text-align: left;">
+                                <b style="font-size:12px;">Delivery: </b><span style="font-size:12px;">0,00</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td style="padding-left: 10px;padding-right: 10px;text-align: left;">
+                                <b style="font-size:12px;">Total: </b><span style="font-size:12px;">${publication_info?.total}</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table><br>
+                    </div>                    
+                </form>
+            </div>
+        </div>`
+        });
+        document.getElementById('showPrint').innerHTML += content;
+    }
+    function print(){
+        var contenidoHTML = document.getElementById('showPrint').innerHTML;
+        var tempElement = document.createElement('div');
+        tempElement.innerHTML = contenidoHTML;    
+        var botonImpresion = tempElement.querySelector('button');
+        botonImpresion.style.display = 'none';    
+        var ventanaImpresion = window.open('', '_blank');
+        ventanaImpresion.document.write('<html><head><title>Copy</title></head><body>');
+        ventanaImpresion.document.write(tempElement.innerHTML);
+        ventanaImpresion.document.write('</body></html>');    
+        ventanaImpresion.print();
+        ventanaImpresion.close();
+    }
+
+</script>
