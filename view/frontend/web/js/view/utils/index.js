@@ -2,12 +2,12 @@ function getStatic(){
 	return "http://static.paguetodo.com/"
 }
 function getApi(){
-	// return "https://apid.paguetodo.com/demo/" //--> demo
-	return "https://api.paguetodo.com/" //-> prod
+	return "https://apid.paguetodo.com/demo/" //--> demo
+	// return "https://api.paguetodo.com/" //-> prod
 }
 function publicationId(){
-	// return "b1c56cf0-9ac3-11ee-866e-7b010f4ef64e" //--> demo
-	return "fab387e0-9b76-11ee-8046-dbcd9dc27827" //-> prod
+	return "b1c56cf0-9ac3-11ee-866e-7b010f4ef64e" //--> demo
+	// return "fab387e0-9b76-11ee-8046-dbcd9dc27827" //-> prod
 }
 function getEnlaceApi(){
 	return "deeglev2";
@@ -16,12 +16,12 @@ function getEnlaceApiV1(){
 	return "deegle";
 }
 function getClient(){
-	// return "c9d12787-38cb-4681-b883-e5551275b34d"; //--> demo
-	return "44e4ea99-7fa0-4c0a-a7f1-8c43ce7f6989"; //-> prod
+	return "c9d12787-38cb-4681-b883-e5551275b34d"; //--> demo
+	// return "44e4ea99-7fa0-4c0a-a7f1-8c43ce7f6989"; //-> prod
 }
 function getPaguetodoId(){
-	// return "47509b4b-52cf-4c5b-89f9-081479fcca41"; //--> demo
-	return "c6d8d516-4076-469d-b858-c40fa3873694"; //-> prod
+	return "47509b4b-52cf-4c5b-89f9-081479fcca41"; //--> demo
+	// return "c6d8d516-4076-469d-b858-c40fa3873694"; //-> prod
 }
 function webToRedirect(){
 	return "https://www.movistar.com.ve/Particulares/home-particulares.html";

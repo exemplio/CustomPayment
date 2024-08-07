@@ -1,5 +1,21 @@
 <div class="payment-method" data-bind="css: {'_active': (getCode() == isChecked())}">
     <div class="row col-lg-12 col-md-12 col-sm-12 col-12 payment-method-content">
+        <div data-bind="if: agreementsCheckoutCustom" class="checkout-agreement field choice required">
+            <input type="checkbox" onclick="
+            var elemento = event.target;
+            if (elemento.value==1) {
+                elemento.value=2;
+            }else{
+                elemento.value=1;
+            }" id="agreementCustompayment" value="1" style="width: 20px;height: 20px;border: 2px solid #b6b7b7;border-radius: 4px;
+            margin: 0 8px 0 0;">
+            <label class="label" data-bind="click:function() { getAgreements()}" for="agreement_custompayment_1">
+                <button type="button" class="action action-show" style="background: #fff;border-color: #fff;padding: 0;">
+                    <span style="color: #50535a;font-family: TelefonicaWeb-Regular;font-weight: 400;
+                    line-height: 24px;">He leído y acepto los <span style="color: #019df4;">términos y condiciones</span></span>
+                </button>
+            </label>
+        </div>
         <!-- ko foreach: getRegion('messages') -->
         <!-- ko template: getTemplate() --><!-- /ko -->
         <!--/ko-->
@@ -8,10 +24,10 @@
             <!-- ko template: getTemplate() --><!-- /ko -->
             <!--/ko-->
         </div>
-        <div data-bind="if: agreementsCheckout" id="agreementsCheckout" style="display: block;" class="checkout-agreements-block">
+        <div data-bind="if: agreementsCheckout" style="display: block;" class="checkout-agreements-block">
             <!-- ko foreach: $parent.getRegion('before-place-order') -->
                 <!-- ko template: getTemplate() --><!-- /ko -->
-            <!--/ko-->
+            <!--/ko -->
         </div>
         <div class="col-lg-12 col-md-12 col-sm-12 col-12">
             <!-- <h4 class="mb-3 display-td">Seleccione su forma de pago</h4> -->
@@ -35,14 +51,24 @@
                             </table>	
                         </div>
                     </div>
+
+                     <!--icon-->
+                <div class="alert alert-info">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+                        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
+                      </svg>
+                    <strong><i class="bi bi-info-circle-fill"></i></strong> ¡Importante! <b>Al terminar no cierres sesión</b>, se abrirá nuestro Chat de atención de ventas en vivo. 
+                </div>
+                <!--end info-->
+
                     <div class="col-lg-12 col-md-12 col-sm-12 col-12" style="margin-top:15px;margin-bottom: 30px;">
-                        <h2>Elige tu método de pago</h2>
+                        <h2 class="action action-toggle">Elige tu método de pago</h2>
                     </div>
                     <div class="accordion" id="metodosDePago">
                         <div class="accordion-item" data-bind="if: listTDDCredicard">
                             <h2 class="accordion-header" id="headingTDC">
                                 <button class="accordion-button collapsed" data-bind="click:function() { collapseAccordion('tdcButton')}"  style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
-                                    Credicard Pagos Crédito
+                                    Pagar con Tarjeta de Crédito
                                 </button>
                             </h2>
                             <div id="tdcButton" class="accordion-collapse collapse" aria-labelledby="headingTDC" data-bs-parent="#metodosDePago">
@@ -145,7 +171,7 @@
                         <div class="accordion-item" data-bind="if: listTDCCredicard">
                             <h2 class="accordion-header" id="headingTDD">
                                 <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('tddButton')}"  style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
-                                    Credicard Pagos Débito
+                                    Pagar con Tarjeta de Débito
                                 </button>
                             </h2>
                             <div id="tddButton" class="accordion-collapse collapse" aria-labelledby="headingTDD" data-bs-parent="#metodosDePago">
@@ -279,7 +305,7 @@
                         <div class="accordion-item" data-bind="if: listTDDMercantil">
                             <h2 class="accordion-header" id="headingTDDMercantil">
                                 <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('tddButtonMercantil')}"  style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
-                                    Mercantil
+                                    Pagar con tarjeta de débito Mercantil
                                 </button>
                             </h2>
                             <div id="tddButtonMercantil" class="accordion-collapse collapse" aria-labelledby="headingTDDMercantil" data-bs-parent="#metodosDePago">
@@ -479,7 +505,7 @@
                         <div class="accordion-item" data-bind="if: listC2PMercantil">
                             <h2 class="accordion-header" id="headingPagoMovilMercantil">
                                 <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('pagoMovilMercantil')}" style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
-                                    Pago C2P Mercantil
+                                    Pagar con clave de operaciones Mercantil
                                 </button>
                             </h2>
                             <div id="pagoMovilMercantil" class="accordion-collapse collapse" aria-labelledby="headingPagoMovilMercantil" data-bs-parent="#metodosDePago">
@@ -576,7 +602,7 @@
                             <h2 class="accordion-header" id="headingPagoMovil">
                                 <button class="accordion-button collapsed" type="button" data-bind="click:function() { collapseAccordion('pagoMovil')}" style="border-radius:1px;margin-bottom:0px;text-transform:uppercase;font-weight: normal;">
                                     <!-- Pago Movil Bancaribe -->
-                                    Validación Pago Móvil
+                                    Pagar con Pago móvil
                                 </button>
                             </h2>
                             <div id="pagoMovil" class="accordion-collapse collapse" aria-labelledby="headingPagoMovil" data-bs-parent="#metodosDePago">
@@ -665,7 +691,10 @@
                                             <p class="font-regular" style="font-size: small;">
                                                 <a class="font-bold" style="color: coral;text-decoration: none;">
                                                     Nota: </a>
-                                                        En caso de presentar algún inconveniente, por favor, notifíquelo por vía Ws al siguiente número +58 424-1582177<br>
+                                                    <span>En caso de información o seguimiento de tu orden de compra,
+                                                        nos indicas tus datos y número de orden y nos 
+                                                        comunicaremos contigo en un lapso no mayor a 48 horas, por favor escribe a:</span><br> 
+                                                    <span>&nbsp;(Asunto: Tienda Movistar)&nbsp;</span><a href="#">appmovistartm.ve@telefonica.com</a>.<br>
                                                 <a class="font-bold" style="color: coral;text-decoration: none;">
                                                     Nota 2: </a>
                                                     Horario de atención de lunes a viernes de 8:30 am  a 4:30 pm.</p>
@@ -762,7 +791,7 @@
                                                             <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:terminal">Terminal: <b data-bind="text:terminal"></b>&nbsp;&nbsp;&nbsp;</label><br data-bind="if:terminal">
                                                             <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:trace">Trace: <b data-bind="text:trace"></b>&nbsp;&nbsp;&nbsp;</label><br data-bind="if:trace">
                                                         </p>
-                                                        <p data-bind="if:payment_ccr">
+                                                        <p data-bind="ifnot:payment_ccr">
                                                             <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:payment_method">Método: <b data-bind="text:payment_method"></b>&nbsp;&nbsp;&nbsp;</label>		
                                                             <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:payer_id_doc">RIF: <b data-bind="text:payer_id_doc"></b>&nbsp;&nbsp;&nbsp;</label>		
                                                             <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:payer_phone">Telefono: <b data-bind="text:payer_phone"></b>&nbsp;&nbsp;&nbsp;</label>		
@@ -920,7 +949,7 @@
         <div data-bind="if:showBillResult">
             <!-- <button style="background-color: #019df4; width: 20%;border-radius: 60px; font-size: 16px;border: none; background-position: 10%;@media screen and (max-width: 768px){padding: 16px 48px;font-size: 18px;}" class="btn btn-lg btn-block btn-primary" type="submit"  -->
             <button style="background-color: #039be5; border-radius: 60px; padding: 30px;border-color: #039be5 !important;" class="btn btn-lg btn-block btn-primary" type="submit" 
-            data-bind="click: placeOrder, attr: {title: $t('Place Order')}, css: {disabled: !isPlaceOrderActionAllowed()}, enable: (getCode() == isChecked())"disabled>
+            data-bind="click: placeOrder, attr: {title: $t('Continuar')}, css: {disabled: !isPlaceOrderActionAllowed()}, enable: (getCode() == isChecked())"disabled>
             <span style="color: #fff;">Continuar</span>
             </button>
         </div>
@@ -1025,5 +1054,26 @@
                 </div>
             </div>
         </div>
-    </div>
+        <div class="modals-overlay" id="msgAgreements" style="z-index: 901;display: none;">
+            <aside role="dialog" class="modal-popup agreements-modal modal-slide _inner-scroll _show" aria-describedby="modal-content-10" data-role="modal" data-type="popup" tabindex="0" style="z-index: 902;">
+                <div data-role="focusable-start" tabindex="0"></div>
+                <div class="modal-inner-wrap" data-role="focusable-scope">
+                    <header class="modal-header">                    
+                        <button class="action-close" data-role="closeBtn" data-bind="click:function() { closeModal('msgAgreements')}" type="button">
+                            <span>Close</span>
+                        </button>
+                    </header>
+                    <div id="modal-content-10" class="modal-content" data-role="content">
+                        <div id="checkout-agreements-modal" style="">
+                            <div class="checkout-agreements-item-content" data-bind="html: modalContent, style: {overflow:'auto' }" style="overflow: auto; height: auto;">
+                            </div>
+                        </div>
+                    </div>                
+                    <footer class="modal-footer">                    
+                        <button class="action secondary action-hide-popup" type="button" data-role="closeBtn" data-bind="click:function() { closeModal('msgAgreements')}"><span>Close</span></button>                    
+                    </footer>                
+                </div>
+                <div data-role="focusable-end" tabindex="0"></div>
+            </aside>
+        </div>
 </div>

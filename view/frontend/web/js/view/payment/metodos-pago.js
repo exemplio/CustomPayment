@@ -146,6 +146,7 @@ define(
                 this.listC2PMercantil = ko.observable(false);
                 this.p2p_pay_validation = ko.observable(false);
                 this.agreementsCheckout = ko.observable(true);
+                this.agreementsCheckoutCustom = ko.observable(true);
                 this.listP2P = ko.observable(false);
                 this.showBillResult= ko.observable(false);
                 this.phone_p2p_number = ko.observable("0"),
@@ -164,7 +165,7 @@ define(
                 this.collector_bank_name = ko.observable("");
                 this.collector_bank_thumbnail = ko.observable("");
                 this.card_type = ko.observable("");
-                this.payment_ccr = ko.observable("");
+                this.payment_ccr = ko.observable();
                 this.ccr_collector_bank = ko.observable();
                 this.affiliate = ko.observable("");
                 this.terminal = ko.observable("");
@@ -186,6 +187,7 @@ define(
                 this.p2p_monto = ko.observable("0,00");
                 this.partialRecibo = ko.observable(true);
                 this.completeRecibo = ko.observable(true);
+                this.modalContent = ko.observable("");
                 this.payments = ko.observableArray([]);                
                 allBanks().forEach(element => {
                     this.bancaribe_c2p_bank.push(element.to_show);
@@ -195,15 +197,14 @@ define(
                 allBanks().forEach(element => {
                     this.mercantil_c2p_bank.push(element.to_show);
                 });
-                waitDocumentId('agreementsCheckout', 5000)
-                .then((elemento) => {
-                    elemento.style.display= "none";
-                })
-                .catch((error) => {
-                    console.error('Error:', error.message);
-                });
                 this.createOrder();
                 return this;
+            },
+
+            getAgreements : function(){
+                this.modalContent(window.checkoutConfig[0])
+                showModal('msgAgreements');                
+                return window.checkoutConfig[0];
             },
 
             print : function(){
@@ -358,40 +359,35 @@ define(
                 if (Boolean(getIdDocument())) {
                     documento_id = `${'V'}${addZeros(getIdDocument(), 9)}`
                 }else{
-                    waitDocumentId('agreementsCheckout', 5000)
-                    .then((elemento) => {
-                        elemento.style.display= "block";
-                    })
-                    .catch((error) => {
-                        console.error('Error:', error.message);
-                    });
                     var response = getResponseStorage()
                     this.getOrder(response)
                     return;  
                 }
                 
-                waitDocumentId('agreementsCheckout', 5000)
-                .then((elemento) => {
-                    elemento.style.display= "block";
-                })
-                .catch((error) => {
-                    console.error('Error:', error.message);
-                });
-
-                var tipo_producto = getProductInfo()?.product_name.toUpperCase();
-                switch (tipo_producto) {
-                    case "PREPAGO":
-                        tipo_producto = "ECOMMERCE_B2C"                    
-                    break;
-                    case "POSPAGO":          
-                        tipo_producto = "ECOMMERCE_B2C_POSTPAID"                
-                    break;            
-                    case "REPOSICION":          
-                        tipo_producto = "ECOMMERCE_B2C"                
-                    break;            
-                    default:
-                        break;
+                var type_product = getProductInfo()?.product_name.toUpperCase();
+                var tipo_producto;
+                if (type_product.includes('PREPAGO')) {
+                    tipo_producto = "ECOMMERCE_B2C";
+                }else if(type_product.includes('POSPAGO')){
+                    tipo_producto = "ECOMMERCE_B2C_POSTPAID";
+                }else if(type_product.includes('REPOSICION')){
+                    tipo_producto = "ECOMMERCE_B2C";
+                }else{
+                    return;
                 }
+                // switch (tipo_producto) {
+                //     case "PREPAGO":
+                //         tipo_producto = "ECOMMERCE_B2C"                    
+                //     break;
+                //     case "POSPAGO":          
+                //         tipo_producto = "ECOMMERCE_B2C_POSTPAID"                
+                //     break;            
+                //     case "REPOSICION":          
+                //         tipo_producto = "ECOMMERCE_B2C"                
+                //     break;            
+                //     default:
+                //         break;
+                // }
 
                 var sku_id = getProductInfo()?.product_sku;
                 if (Boolean(shippingMethods?.newCustomerBillingAddress)) {
@@ -425,13 +421,6 @@ define(
                         this.warningMessage(processMessageError(response,mensajeAll));
                         return;                    
                     }else{
-                        waitDocumentId('agreementsCheckout', 5000)
-                        .then((elemento) => {
-                            elemento.style.display= "block";
-                        })
-                        .catch((error) => {
-                            console.error('Error:', error.message);
-                        });
                         localStorage.setItem('response-sequence', JSON.stringify(response));
                         this.confirmOrder(response);                       
                     }
@@ -465,8 +454,7 @@ define(
                         return;                             
                     }else{
                         localStorage.setItem('collect-methods-info', JSON.stringify(response));        
-                        this.p2p_monto(response?.order?.total.toFixed(2));  
-                        this.p2p_monto().replace('.', ','); 
+                        this.p2p_monto(this.moneyMask(response?.order?.total.toFixed(2)));  
                         if (!(response?.order?.payments.length==0 || response?.order?.payments.length==null || response?.order?.payments==[] || response?.order?.payments==undefined) && !response?.order?.paid) {                                
                             this.payments(response?.order?.payments)
                             response?.collect_methods.forEach(element => {
@@ -513,14 +501,7 @@ define(
                                 }
                             });                    
                         }else{
-                            waitDocumentId('agreementsCheckout', 5000)
-                            .then((elemento) => {
-                                elemento.style.display= "block";
-                            })
-                            .catch((error) => {
-                                console.error('Error:', error.message);
-                            }); 
-                            this.placeOrder();
+                            // this.placeOrder();
                             this.setReciboInfo(response.order);
                         }                        
                     }                    
@@ -614,7 +595,7 @@ define(
             },
 
             sendTokenWithCard : function(id,type,product_name,credential_name) {
-                var checkbox = document.querySelector('.required-entry');
+                var checkbox = document.getElementById('agreementCustompayment');
                 if (checkbox.value==1) {
                     showModal('msgWarning');
                     this.warningMessage("Debe aceptar los términos y condiciones para avanzar");
@@ -1011,7 +992,7 @@ define(
             //Calcular comisión pago credicard
 
             calculateCommission : function (id,type,product_name,credential_name) {
-                var checkbox = document.querySelector('.required-entry');
+                var checkbox = document.getElementById('agreementCustompayment');
                 if (checkbox.value==1) {
                     showModal('msgWarning');
                     this.warningMessage("Debe aceptar los términos y condiciones para avanzar");
@@ -1289,7 +1270,7 @@ define(
             //Pagar
 
             payWithCommission : function(id,type,product_name,credential_name) {
-                var checkbox = document.querySelector('.required-entry');
+                var checkbox = document.getElementById('agreementCustompayment');
                 if (checkbox.value==1) {
                     showModal('msgWarning');
                     this.warningMessage("Debe aceptar los términos y condiciones para avanzar");
@@ -1399,14 +1380,7 @@ define(
                             this.warningMessage(processMessageError(response,mensajeAll));
                             return;                             
                         }else{
-                            waitDocumentId('agreementsCheckout', 5000)
-                            .then((elemento) => {
-                                elemento.style.display= "none";
-                            })
-                            .catch((error) => {
-                                console.error('Error:', error.message);
-                            });
-                            this.placeOrder();
+                            // this.placeOrder();
                             this.setReciboInfo(response);
                         }
                     });
@@ -1414,7 +1388,7 @@ define(
             },
 
             payWithoutCommission: function(id,type,product_name,credential_name) {
-                var checkbox = document.querySelector('.required-entry');
+                var checkbox = document.getElementById('agreementCustompayment');
                 if (Boolean(checkbox)) {
                     if (checkbox.value==1) {
                         showModal('msgWarning');
@@ -1780,13 +1754,6 @@ define(
                             this.warningMessage(processMessageError(response,mensajeAll));
                             return;                             
                         }else{
-                            waitDocumentId('agreementsCheckout', 5000)
-                            .then((elemento) => {
-                                elemento.style.display= "none";
-                            })
-                            .catch((error) => {
-                                console.error('Error:', error.message);
-                            });
                             this.cleanP2P();
                             closeAll();
                             this.showReciboPartial(response);
@@ -1806,6 +1773,8 @@ define(
                     this.listC2PMercantil(false); 
                     this.listP2P(true); 
                     this.p2p_pay_validation(true);
+                    this.agreementsCheckout(false);
+                    this.agreementsCheckoutCustom(false);
                     var montoTotal = [];
                     waitDocumentId('reciboPartial', 5000)
                     .then((elemento) => {
@@ -1818,7 +1787,7 @@ define(
                         montoTotal.push(element?.amount);
                         var result = montoTotal.reduce((a, b) => a + b, 0);
                         var saveResult = response.total-result;                       
-                        this.p2p_monto(saveResult.toFixed(2));                       
+                        this.p2p_monto(this.moneyMask(saveResult.toFixed(2)));                       
                         waitDocumentId('reciboPartial', 5000)
                         .then((elemento) => {
                             // elemento.innerHTML = `<tr></tr>`;
@@ -1845,7 +1814,7 @@ define(
                         });        
                     });                              
                 }else{
-                    this.placeOrder();
+                    // this.placeOrder();
                     this.setReciboInfo(response);
                 }
             },
@@ -1869,6 +1838,8 @@ define(
                             this.listC2PMercantil(false);
                             this.listP2P(false);
                             this.p2p_pay_validation(false);
+                            this.agreementsCheckout(false);
+                            this.agreementsCheckoutCustom(false);
                             this.showBillResult(true);
                             var publication_info = payment_info;
                             this.payment_info(payment_info);
@@ -1921,7 +1892,7 @@ define(
                                     if(element?.payer_reference!=null){
                                     this.external_reference(element?.payer_reference);
                                     }
-                                    this.payment_method(element?.payment_method);
+                                    this.payment_method(translate(element?.payment_method.trim().toLowerCase()));
                                     this.payer_id_doc(element?.payer_id_doc);
                                     this.payer_phone(element?.payer_phone);
                                 }
@@ -1937,7 +1908,7 @@ define(
                             publication_info?.payments.forEach(element => {
                                     paymentType = `
                                         <p data-bind="if:payment_ccr">
-                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Método: <b>${translate(element?.payment_method.trim())}</b>&nbsp;&nbsp;&nbsp;</label>		
+                                            <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;">Método: <b>${translate(element?.payment_method.trim().toLowerCase())}</b>&nbsp;&nbsp;&nbsp;</label>		
                                             </p>
                                             `
                                             // <label class="Poppins-regular" style="margin-top:0px;margin-bottom:0px;color:black;font-size:12px;" data-bind="if:payer_id_doc">RIF: <b>${element?.payer_id_doc}</b>&nbsp;&nbsp;&nbsp;</label>		
